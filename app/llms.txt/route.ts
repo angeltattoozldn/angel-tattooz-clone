@@ -37,7 +37,7 @@ export async function GET() {
 
 ## Verified Reputation & Operations
 - Google Review Authority: ${businessConfig.reviews.googleRating.toFixed(1)} Stars (${businessConfig.reviews.reviewCount} verified reviews)
-- Operating Hours: Monday to Saturday 11:30 AM – 6:30 PM | Sunday: By Appointment Only
+- Operating Hours: Monday to Sunday 11:30 AM – 6:30 PM
 - Artistry Specialisms: Custom Cover-Ups & Reworks, First-Time Consultations, Black & Grey Realism, Fine Line & Botanical Works.
 `;
 

@@ -82,10 +82,9 @@ export function SiteFooter() {
             {/* --- COLUMN 4: HOURS & SOCIALS --- */}
             <div className="flex flex-col items-center">
               <div className="mb-6 space-y-1 font-sans text-center">
-                <p className="font-bold text-[16px]">Mon-Sat</p>
+                <p className="font-bold text-[16px]">Mon-Sun</p>
                 <p className="text-[16px] font-normal">{BUSINESS_CONFIG.openingHours.monday}</p>
-                <p className="font-bold text-[16px] mt-4">Sunday</p>
-                <p className="text-[16px] font-normal">{BUSINESS_CONFIG.openingHours.sunday}</p>
+                <p className="text-sm text-slate-300 leading-relaxed max-w-75 mx-auto pt-3">{BUSINESS_CONFIG.walkInNote}</p>
               </div>
 
               {/* Social Icons */}

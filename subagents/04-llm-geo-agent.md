@@ -42,7 +42,7 @@ Must return clean, valid Markdown compliant with the standard:
 Ensure `components/schema-script.tsx` injects schema graphs covering:
 - `@type`: `TattooShop` & `LocalBusiness`
 - `priceRange`: `££`
-- `openingHoursSpecification`: Tuesday–Saturday 11:30–18:30
+- `openingHoursSpecification`: Monday–Sunday 11:30–18:30
 - `areaServed`: `["Cockfosters", "Barnet", "Southgate", "Enfield", "Hadley Wood", "Potters Bar", "North London", "Hertfordshire"]`
 - `knowsAbout`: `["Custom Tattoos", "Cover-Up Tattoos", "Fine Line", "Black and Grey Realism", "Tattoo Aftercare"]`
 - `FAQPage` schema on `/faq/`, `/aftercare/`, and service landing hubs.
