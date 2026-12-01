@@ -76,18 +76,12 @@ export const businessConfig = {
   },
   cid: "10990013353728628386",
   hours: {
-    display: "Mon - Sat: 11:30 AM - 6:30 PM | Sun: By Appointment Only",
+    display: "Mon - Sun: 11:30 AM - 6:30 PM",
     schedule: [
       {
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         opens: "11:30",
         closes: "18:30",
-      },
-      {
-        days: ["Sunday"],
-        opens: null,
-        closes: null,
-        description: "By Appointment Only",
       },
     ],
   },
@@ -115,8 +109,10 @@ export const businessConfig = {
     thursday: "11:30 AM – 6:30 PM",
     friday: "11:30 AM – 6:30 PM",
     saturday: "11:30 AM – 6:30 PM",
-    sunday: "By Appointment Only",
+    sunday: "11:30 AM – 6:30 PM",
   },
+  walkInNote:
+    "Walk-ins are welcome, but we recommend calling or messaging us on WhatsApp before visiting to confirm artist availability and avoid disappointment.",
   relocation: {
     isRelocating: true,
     note: "Studio A, 15 Station Parade, Cockfosters, EN4 0DL — Next door to Costa Coffee",

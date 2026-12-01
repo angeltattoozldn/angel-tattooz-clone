@@ -227,8 +227,7 @@ export default async function DynamicBlogPostPage({ params }: PageProps) {
                 <div className="flex items-center gap-2">
                   <span className="text-zinc-100 font-bold">🕒</span>
                   <div className="flex flex-col">
-                    <span>Mon–Sat: {BUSINESS_CONFIG.openingHours.monday}</span>
-                    <span>Sun: {BUSINESS_CONFIG.openingHours.sunday}</span>
+                    <span>Mon–Sun: {BUSINESS_CONFIG.openingHours.monday}</span>
                   </div>
                 </div>
               </div>

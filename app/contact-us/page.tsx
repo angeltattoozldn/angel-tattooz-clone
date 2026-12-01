@@ -110,11 +110,10 @@ export default function ContactPage() {
             {/* Opening Hours Banner in Contact */}
             <div className="mt-16 pt-12 border-t border-white/10 max-w-xl mx-auto text-center font-sans">
               <h3 className="text-[#FAD5E6] font-hey text-[36px] mb-4">Opening Hours</h3>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-zinc-300 text-[18px]">
-                <p><strong className="text-white">Monday – Saturday:</strong> {BUSINESS_CONFIG.openingHours.monday}</p>
-                <span className="hidden sm:inline text-white/30">•</span>
-                <p><strong className="text-white">Sunday:</strong> {BUSINESS_CONFIG.openingHours.sunday}</p>
-              </div>
+              <p className="text-zinc-300 text-[18px]">
+                <strong className="text-white">Monday – Sunday:</strong> {BUSINESS_CONFIG.openingHours.monday}
+              </p>
+              <p className="text-zinc-300 text-[16px] leading-relaxed mt-4">{BUSINESS_CONFIG.walkInNote}</p>
             </div>
           </div>
         </section>

@@ -79,8 +79,6 @@ export default function BookPage() {
     })
   }
 
-  const isSunday = formData.preferredDate ? new Date(formData.preferredDate).getDay() === 0 : false
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     startTransition(async () => {
@@ -493,12 +491,6 @@ export default function BookPage() {
                           onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
                           className="bg-zinc-900/60 border-zinc-800"
                         />
-                        {isSunday && (
-                          <p className="text-amber-400 text-xs flex items-center gap-1.5 mt-1.5 font-medium">
-                            <Clock className="w-3.5 h-3.5 shrink-0" />
-                            Sunday: Appointments Only. We will confirm artist studio availability for your requested date.
-                          </p>
-                        )}
                       </div>
 
                       <div className="space-y-2">
@@ -699,20 +691,13 @@ export default function BookPage() {
                   <div className="flex-1">
                     <h2 className="text-2xl font-semibold text-foreground mb-4">Opening Hours</h2>
                     <div className="grid md:grid-cols-2 gap-4 text-muted-foreground">
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span>Monday – Saturday</span>
-                          <span className="font-semibold text-foreground">{BUSINESS_CONFIG.openingHours.monday}</span>
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span>Sunday</span>
-                          <span className="font-semibold text-foreground">{BUSINESS_CONFIG.openingHours.sunday}</span>
-                        </div>
+                      <div className="flex justify-between">
+                        <span>Monday – Sunday</span>
+                        <span className="font-semibold text-foreground">{BUSINESS_CONFIG.openingHours.monday}</span>
                       </div>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-4">
+                    <p className="text-sm text-foreground mt-4">{BUSINESS_CONFIG.walkInNote}</p>
+                    <p className="text-sm text-muted-foreground mt-2">
                       Evening appointments available by request. Same-day consultations subject to availability.
                     </p>
                   </div>

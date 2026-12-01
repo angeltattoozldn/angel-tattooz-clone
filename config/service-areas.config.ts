@@ -102,7 +102,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: "Are you open weekends in Cockfosters?",
         answer:
-          "Yes! We're open Monday – Saturday 11:30 AM – 6:30 PM and Sunday: Appointments Only. Check our booking page for availability.",
+          "Yes! We're open Monday – Sunday 11:30 AM – 6:30 PM. Check our booking page for availability.",
       },
     ],
   },
