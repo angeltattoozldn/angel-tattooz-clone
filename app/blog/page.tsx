@@ -10,7 +10,7 @@ import { generateBreadcrumbs } from '@/lib/schema';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Tattoo Blog | Tips, Trends & Inspiration | Angel Tattooz",
+  title: "Tattoo Blog | Tips, Trends & Inspiration",
   description: "Explore our tattoo blog for expert advice, style guides, aftercare tips, and the latest trends in tattoo artistry.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/blog/",

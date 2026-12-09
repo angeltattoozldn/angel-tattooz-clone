@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Sparkles, ShieldCheck, HeartHandshake, CheckCircle2 } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Best First Tattoo Studio London & Southgate | Angel Tattooz",
+  title: "Best First Tattoo Studio London & Southgate",
   description: "Looking for the best first tattoo studio in London near Southgate & Cockfosters? Angel Tattooz offers patient, private consultations and custom designs in a welcoming setting.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/best-first-tattoo-studio-london-southgate/",

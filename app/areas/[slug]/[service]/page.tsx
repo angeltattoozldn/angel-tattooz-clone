@@ -35,7 +35,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug, service } = await params
   const page = getAreaServicePage(slug, service)
-  if (!page) return { title: "Page Not Found | Angel Tattooz" }
+  if (!page) return { title: "Page Not Found" }
   const url = `${BASE}/areas/${slug}/${service}/`
   return {
     title: page.metaTitle,

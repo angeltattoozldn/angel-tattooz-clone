@@ -6,7 +6,7 @@ import Image from "next/image"
 import { BUSINESS_CONFIG, getFullAddress } from "@/config/business.config"
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Angel Tattooz",
+  title: "Terms of Service",
   description: "Terms and conditions of service, booking policies, and studio guidelines for Angel Tattooz in Cockfosters, North London.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/terms-of-service/",

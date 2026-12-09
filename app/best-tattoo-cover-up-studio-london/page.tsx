@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Wand2, Shield, EyeOff } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Best Tattoo Cover Up Studio London | Expert Cover-Ups | Angel Tattooz",
+  title: "Best Tattoo Cover Up Studio London | Expert Cover-Ups",
   description: "Looking for the best tattoo cover up studio in London? Angel Tattooz specializes in transforming old, faded, or regret tattoos into breathtaking custom art without laser removal.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/best-tattoo-cover-up-studio-london/",

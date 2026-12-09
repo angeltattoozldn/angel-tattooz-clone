@@ -32,9 +32,9 @@ export const SERVICE_AREAS: ServiceArea[] = [
     landmarks: ["The Spires Shopping Centre", "Barnet Museum", "Church Passage"],
     transport: {
       tube: "Cockfosters Station (Piccadilly Line) is minutes' walk from the studio. High Barnet Station (Northern Line) is about 1.9 miles away in a straight line.",
-      bus: "Routes 34, 84, 234, 263, 326 - Stop outside studio",
-      car: "Free street parking available on Station Parade and surrounding streets",
-      parking: "Multiple public car parks within 5 minutes walk",
+      bus: "Route 384 runs between Barnet and Cockfosters Station, minutes' walk from the studio",
+      car: "Easy access via A111 Cockfosters Road",
+      parking: "Parking nearby; check signs, restrictions apply",
     },
     localFAQs: [
       {
@@ -45,7 +45,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: "Is there parking near your Barnet studio?",
         answer:
-          "Yes! Free street parking is available on Station Parade and surrounding streets. There are also several public car parks within 5 minutes walk.",
+          "There is parking nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.",
       },
       {
         question: "Do you serve walk-in customers in Barnet?",
@@ -78,7 +78,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       tube: "Cockfosters Station (Piccadilly Line) - 3 minute walk",
       bus: "Routes 298, 384 - Stop at Cockfosters Station",
       car: "Easy access via A111 Cockfosters Road",
-      parking: "Free parking available directly outside studio",
+      parking: "Parking nearby; check signs, restrictions apply",
     },
     localFAQs: [
       {
@@ -88,7 +88,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       },
       {
         question: "Can I park at your Cockfosters location?",
-        answer: "Yes! We have free parking available right outside the studio on Station Parade.",
+        answer: "There is parking nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.",
       },
       {
         question: "Do you offer consultations in Cockfosters?",
@@ -118,9 +118,9 @@ export const SERVICE_AREAS: ServiceArea[] = [
     landmarks: ["Southgate Station", "Waterfall Road", "Grovelands Park"],
     transport: {
       tube: "Southgate Station (Piccadilly Line) - Two stops to Cockfosters, then 3 min walk",
-      bus: "Routes 121, 299, 307, W6 connect to Cockfosters",
+      bus: "Routes 298 and 299 connect Southgate and Cockfosters Station",
       car: "10 minute drive via A111",
-      parking: "Free parking at studio",
+      parking: "Parking nearby; check signs, restrictions apply",
     },
     localFAQs: [
       {
@@ -158,16 +158,15 @@ export const SERVICE_AREAS: ServiceArea[] = [
     stationLine: "Great Northern",
     landmarks: ["Enfield Town Centre", "Palace Gardens", "Civic Centre"],
     transport: {
-      train: "Enfield Town or Enfield Chase to Gordon Hill, then bus 307 to Cockfosters",
-      bus: "Route 307 from Enfield Town to Cockfosters - 20 minutes",
+      bus: "Buses (routes 298, 299 and 384) and the Piccadilly line serve Cockfosters Station; use the TfL Journey Planner for your route from Enfield",
       car: "15 minute drive via A110",
-      parking: "Free parking available",
+      parking: "Parking nearby; check signs, restrictions apply",
     },
     localFAQs: [
       {
         question: "How far is Angel Tattooz from Enfield?",
         answer:
-          "We're approximately 3 miles from Enfield Town Centre, about 15 minutes by car or 20 minutes by bus (307).",
+          "We're approximately 3 miles from Enfield Town Centre, about 15 minutes by car. By public transport, buses and the Piccadilly line serve Cockfosters Station.",
       },
       {
         question: "Do you serve customers from Enfield?",
@@ -195,7 +194,6 @@ export const SERVICE_AREAS: ServiceArea[] = [
     name: "Potters Bar",
     slug: "potters-bar",
     distance: "2.5 miles",
-    travelTime: "12 minutes",
     description:
       "Angel Tattooz welcomes clients from Potters Bar. Just a short drive or bus ride away, we're your nearby choice for professional tattoo services.",
     nearestStation: "Potters Bar",
@@ -204,14 +202,14 @@ export const SERVICE_AREAS: ServiceArea[] = [
     transport: {
       train: "Potters Bar Station to Hadley Wood, then bus 298 to Cockfosters",
       bus: "Route 298 from Potters Bar to Cockfosters - 15 minutes",
-      car: "12 minute drive via A1000",
-      parking: "Free parking at studio",
+      car: "A short drive; journey time varies with traffic",
+      parking: "Parking nearby; check signs, restrictions apply",
     },
     localFAQs: [
       {
         question: "How do I get to Angel Tattooz from Potters Bar?",
         answer:
-          "You can drive (12 mins via A1000) or take bus 298 from Potters Bar to Cockfosters (15 mins), then walk 3 minutes to our studio.",
+          "You can drive (journey time varies with traffic) or take bus 298 from Potters Bar to Cockfosters (15 mins), then walk 3 minutes to our studio.",
       },
       {
         question: "Is Angel Tattooz the nearest tattoo studio to Potters Bar?",
@@ -246,9 +244,9 @@ export const SERVICE_AREAS: ServiceArea[] = [
     landmarks: ["East Finchley Station", "Victoria Park", "Finchley Central"],
     transport: {
       tube: "Northern Line to High Barnet, which is about 1.9 miles from the studio in a straight line",
-      bus: "Routes 263, 326 from Finchley to Barnet/Cockfosters",
+      bus: "Buses (routes 298, 299 and 384) and the Piccadilly line serve Cockfosters Station; use the TfL Journey Planner for your route from Finchley",
       car: "18 minute drive via A1000",
-      parking: "Free parking available",
+      parking: "Parking nearby; check signs, restrictions apply",
     },
     localFAQs: [
       {
@@ -286,10 +284,9 @@ export const SERVICE_AREAS: ServiceArea[] = [
     stationLine: "Thameslink",
     landmarks: ["Elstree Studios", "Borehamwood Town Centre", "Aldenham Country Park"],
     transport: {
-      train: "Thameslink to Potters Bar or Gordon Hill, then bus/taxi",
       bus: "Multiple routes connect via Barnet or Potters Bar",
       car: "20 minute drive via A1/A1000",
-      parking: "Free parking at studio",
+      parking: "Parking nearby; check signs, restrictions apply",
     },
     localFAQs: [
       {
@@ -329,7 +326,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     transport: {
       train: "Great Northern and Thameslink services connect Hertfordshire to nearby stations",
       car: "Easy access via A1(M), M25, A1000",
-      parking: "Free parking at studio",
+      parking: "Parking nearby; check signs, restrictions apply",
     },
     localFAQs: [
       {

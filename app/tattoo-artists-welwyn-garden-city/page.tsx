@@ -6,7 +6,7 @@ import { SchemaScript } from "@/components/schema-script"
 import { generateBreadcrumbs } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: 'Custom Tattoo Artists Welwyn Garden City & Borehamwood | Angel Tattooz',
+  title: 'Custom Tattoo Artists Welwyn Garden City & Borehamwood',
   description:
     'Premium custom tattooing on the Hertfordshire border. Serving Welwyn Garden City, Borehamwood, and Cheshunt. Specialized in fine line, realism, and custom cover-ups.',
   alternates: {

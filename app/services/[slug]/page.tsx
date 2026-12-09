@@ -260,7 +260,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!service) {
     return {
-      title: "Service Not Found | Angel Tattooz",
+      title: "Service Not Found",
     }
   }
 

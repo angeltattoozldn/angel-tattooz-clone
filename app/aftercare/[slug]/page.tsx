@@ -198,7 +198,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = aftercareGuides[slug]
 
   if (!guide) {
-    return { title: "Guide Not Found | Angel Tattooz" }
+    return { title: "Guide Not Found" }
   }
 
   return {

@@ -186,7 +186,7 @@ export const AREA_SERVICE_PAGES: AreaServicePage[] = [
       {
         question: "How do I get to the studio from Barnet?",
         answer:
-          "We are at Studio A, 15 Station Parade, Cockfosters, Barnet, London, EN4 0DL, minutes' walk from Cockfosters Underground Station and next door to Costa Coffee. Free street parking is available on Station Parade and surrounding streets.",
+          "We are at Studio A, 15 Station Parade, Cockfosters, Barnet, London, EN4 0DL, minutes' walk from Cockfosters Underground Station and next door to Costa Coffee. There is parking nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.",
       },
       {
         question: "Can I just walk in to discuss a cover-up?",

@@ -10,7 +10,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "FAQ | Angel Tattooz",
+  title: "FAQ",
   description:
     "Get answers to common tattoo questions. Pain, pricing, aftercare, healing time, and more. Expert advice from Angel Tattooz.",
   alternates: {

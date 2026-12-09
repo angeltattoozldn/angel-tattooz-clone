@@ -10,8 +10,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { MapPin, Navigation, Sparkles } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Tattoo Studio Near Potters Bar & Hatfield | Angel Tattooz",
-  description: "Looking for an elite tattoo studio near Potters Bar and Hatfield? Angel Tattooz is conveniently located in Cockfosters on the EN4 border, with free parking and direct transport.",
+  title: "Tattoo Studio Near Potters Bar & Hatfield",
+  description: "Looking for an elite tattoo studio near Potters Bar and Hatfield? Angel Tattooz is conveniently located in Cockfosters on the EN4 border, with direct road access and bus links. Parking nearby; check signs, restrictions apply.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/tattoo-studio-potters-bar-hatfield/",
   },
@@ -27,11 +27,11 @@ export default function TattooStudioPottersBarHatfieldPage() {
   const faqs = [
     {
       question: "How far is Angel Tattooz from Potters Bar and Hatfield?",
-      answer: "We are just 8 to 12 minutes drive down the A111 (Cockfosters Road) from Potters Bar, and approximately 18 minutes from Hatfield. We are also reachable via the 298 bus route.",
+      answer: "We are a short drive down the A111 (Cockfosters Road) from Potters Bar (journey time varies with traffic), and approximately 18 minutes from Hatfield. We are also reachable via the 298 bus route.",
     },
     {
-      question: "Is free parking available for clients driving from Hertfordshire?",
-      answer: "Yes, free street parking is available along Station Parade and immediate adjoining residential streets right by our studio entrance.",
+      question: "Is there parking for clients driving from Hertfordshire?",
+      answer: "There is parking nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.",
     },
     {
       question: "What tattoo styles do you specialize in?",
@@ -58,7 +58,7 @@ export default function TattooStudioPottersBarHatfieldPage() {
               Premier Tattoo Studio Serving Potters Bar & Hatfield
             </h1>
             <p className="text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed mb-8 font-sans">
-              Experience London-caliber tattoo artistry without the central London congestion. Located in Cockfosters right on the Hertfordshire border with free parking and direct road access.
+              Experience London-caliber tattoo artistry without the central London congestion. Located in Cockfosters right on the Hertfordshire border with direct road access. Parking nearby; check signs, restrictions apply.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-[#D4C59D] hover:bg-white text-zinc-950 font-semibold px-8 py-6 text-base">
@@ -82,14 +82,14 @@ export default function TattooStudioPottersBarHatfieldPage() {
                 <Navigation className="w-10 h-10 text-[#D4C59D] mb-4" />
                 <h3 className="text-xl font-bold text-white mb-2">Direct Road Access</h3>
                 <p className="text-zinc-300 text-sm leading-relaxed">
-                  Direct drive down the A111 (Cockfosters Road). Just 8 minutes from Potters Bar and 18 minutes from Hatfield via the A1(M) / M25 J24.
+                  Direct drive down the A111 (Cockfosters Road). A short drive from Potters Bar (journey time varies with traffic) and 18 minutes from Hatfield via the A1(M) / M25 J24.
                 </p>
               </div>
               <div className="p-8 rounded-xl bg-zinc-900/60 border border-white/10">
                 <MapPin className="w-10 h-10 text-[#D4C59D] mb-4" />
-                <h3 className="text-xl font-bold text-white mb-2">Convenient Street Parking</h3>
+                <h3 className="text-xl font-bold text-white mb-2">Parking Nearby</h3>
                 <p className="text-zinc-300 text-sm leading-relaxed">
-                  Enjoy convenient parking directly on Station Parade, right next door to Costa Coffee and steps from our studio door.
+                  Parking is available nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.
                 </p>
               </div>
               <div className="p-8 rounded-xl bg-zinc-900/60 border border-white/10">

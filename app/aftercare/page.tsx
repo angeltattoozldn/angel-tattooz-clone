@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/site-footer"
 import Image from "next/image"
 
 export const metadata: Metadata = {
-  title: "Aftercare | Angel Tattooz",
+  title: "Aftercare",
   description: "Proper aftercare is crucial for ensuring the best healing and longevity of your tattoo.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/aftercare/",

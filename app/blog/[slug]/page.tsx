@@ -49,14 +49,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   if (!post) {
-    return { title: 'Post Not Found | Angel Tattooz' };
+    return { title: 'Post Not Found' };
   }
 
   const cleanTitle = normalizePostTitle(post.title);
   const cleanExcerpt = post.excerpt ? post.excerpt.replace(/\b2024\b/g, "2026") : "Read the latest from Angel Tattooz.";
 
   return {
-    title: `${cleanTitle} | Angel Tattooz`,
+    title: `${cleanTitle}`,
     description: cleanExcerpt,
     alternates: {
       canonical: `https://www.angeltattooz.co.uk/blog/${slug}/`,

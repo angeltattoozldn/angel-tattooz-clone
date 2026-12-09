@@ -8,7 +8,7 @@ import { BUSINESS_CONFIG, getFullAddress } from "@/config/business.config"
 import { TrackedContactLink } from "@/components/tracked-contact-link"
 
 export const metadata: Metadata = {
-  title: "Contact Us | Angel Tattooz",
+  title: "Contact Us",
   description: "Get in touch with Angel Tattooz in North London.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/contact-us/",

@@ -25,12 +25,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!area) {
     return {
-      title: "Area Not Found | Angel Tattooz",
+      title: "Area Not Found",
     }
   }
 
   return {
-    title: `Tattoo Studio Serving ${area.name} | ${area.distance} Away | Angel Tattooz`,
+    title: `Tattoo Studio Serving ${area.name} | ${area.distance} Away`,
     description: `${area.description} Located ${area.travelTime ?? area.distance} from ${area.name}. Expert tattoo services near ${area.nearestStation}. Book your consultation today.`,
     keywords: [
       `tattoo ${area.name}`,

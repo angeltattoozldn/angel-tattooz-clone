@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Payments | Angel Tattooz",
+  title: "Payments",
   description: "Information about deposits and payments at Angel Tattooz.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/payments/",

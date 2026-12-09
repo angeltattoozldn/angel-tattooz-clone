@@ -22,9 +22,12 @@ export function landingUrl(page: LandingPage) {
   return `${BASE}/${page.section}/${page.slug}/`
 }
 
+// The root layout title template already appends "| Angel Tattooz".
+const withoutBrandSuffix = (t: string) => t.replace(/ \| Angel Tattooz$/, "")
+
 export function landingMetadata(page: LandingPage): Metadata {
   return {
-    title: page.metaTitle,
+    title: withoutBrandSuffix(page.metaTitle),
     description: page.metaDescription,
     alternates: { canonical: landingUrl(page) },
     openGraph: {
