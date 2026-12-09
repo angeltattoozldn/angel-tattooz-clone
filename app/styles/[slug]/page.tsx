@@ -9,6 +9,8 @@ import Link from "next/link"
 import { X } from "lucide-react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
+import { getLandingPage, getLandingSlugs } from "@/config/landing-pages.config"
+import { LandingPageView, landingMetadata } from "@/components/landing/landing-page-view"
 
 export const stylesData: Record<
   string,
@@ -250,6 +252,8 @@ export const stylesData: Record<
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
+  const landing = getLandingPage("styles", slug)
+  if (landing) return landingMetadata(landing)
   const style = stylesData[slug]
 
   if (!style) {
@@ -266,13 +270,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export async function generateStaticParams() {
-  return Object.keys(stylesData).map((slug) => ({ slug }))
+  return Array.from(new Set([...Object.keys(stylesData), ...getLandingSlugs("styles")])).map((slug) => ({ slug }))
 }
 
 export default async function StylePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  const landing = getLandingPage("styles", slug)
+  if (landing) return <LandingPageView page={landing} />
   const style = stylesData[slug]
-  
 
   if (!style) {
     notFound()

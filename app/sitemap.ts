@@ -5,6 +5,8 @@ import { servicesData } from '@/app/services/[slug]/page'
 import { stylesData } from '@/app/styles/[slug]/page'
 import { aftercareGuides } from '@/app/aftercare/[slug]/page'
 import { getAllServiceAreaSlugs } from '@/config/service-areas.config'
+import { LANDING_PAGES } from '@/config/landing-pages.config'
+import { AREA_SERVICE_PAGES } from '@/config/area-service-pages.config'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let posts = [];
@@ -40,6 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/privacy-policy',
     '/terms-of-service',
     '/payments',
+    '/studio-team',
   ].map((route) => ({
     url: route === '' ? 'https://www.angeltattooz.co.uk/' : `https://www.angeltattooz.co.uk${route}/`,
     lastModified: new Date(),
@@ -75,6 +78,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // Style / service landing pages defined in config/landing-pages.config.ts (deduped against styleUrls/serviceUrls)
+  const configLandingUrls = LANDING_PAGES.map(page => ({
+    url: `https://www.angeltattooz.co.uk/${page.section}/${page.slug}/`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }));
+
+  // North London hub + area x service pages
+  const areaHubUrls = [
+    {
+      url: 'https://www.angeltattooz.co.uk/areas/north-london/',
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    ...AREA_SERVICE_PAGES.map(page => ({
+      url: `https://www.angeltattooz.co.uk/areas/${page.areaSlug}/${page.serviceSlug}/`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
+  ];
+
   // Dedicated SEO landing pages
   const landingPageUrls = [
     '/tattoo-artists-welwyn-garden-city',
@@ -97,6 +124,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...styleUrls,
     ...aftercareUrls,
     ...areaUrls,
+    ...configLandingUrls,
+    ...areaHubUrls,
     ...landingPageUrls
   ]) {
     allUrlsMap.set(entry.url, entry);

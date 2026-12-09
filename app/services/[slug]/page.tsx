@@ -9,6 +9,8 @@ import Link from "next/link"
 import { Check, Clock, DollarSign, Shield } from "lucide-react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
+import { getLandingPage } from "@/config/landing-pages.config"
+import { LandingPageView, landingMetadata } from "@/components/landing/landing-page-view"
 
 export const servicesData: Record<
   string,
@@ -252,6 +254,8 @@ export const servicesData: Record<
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
+  const landing = getLandingPage("services", slug)
+  if (landing) return landingMetadata(landing)
   const service = servicesData[slug]
 
   if (!service) {
@@ -271,6 +275,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  const landing = getLandingPage("services", slug)
+  if (landing) return <LandingPageView page={landing} />
   const service = servicesData[slug]
 
   if (!service) {

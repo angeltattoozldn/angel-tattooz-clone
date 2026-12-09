@@ -5,6 +5,8 @@ import { generateBreadcrumbs } from "@/lib/schema"
 import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
 import type { Metadata } from "next"
+import Image from "next/image"
+import { LANDING_PAGES } from "@/config/landing-pages.config"
 
 export const metadata: Metadata = {
   title: "Tattoo Styles & Portfolio | Realism, Traditional, Japanese | Angel Tattooz",
@@ -102,6 +104,40 @@ export default function StylesPage() {
                 master every technique.
               </p>
             </div>
+          </div>
+        </section>
+
+
+        {/* Specialist styles & services (config/landing-pages.config.ts) */}
+        <section className="py-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-semibold text-foreground mb-8">Specialist Styles &amp; Services</h2>
+            <ul className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {LANDING_PAGES.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/${page.section}/${page.slug}/`}>
+                    <Card className="h-full hover:border-primary transition-all duration-300 overflow-hidden group">
+                      <div className="relative aspect-square overflow-hidden">
+                        <Image
+                          src={page.heroImage.src}
+                          alt={page.heroImage.alt}
+                          fill
+                          sizes="(max-width: 768px) 50vw, 25vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <CardContent className="p-4">
+                        <h3 className="font-semibold text-foreground">{page.name}</h3>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted-foreground">
+              Meet the <Link href="/studio-team/" className="underline">studio team</Link> or see our{" "}
+              <Link href="/areas/north-london/" className="underline">North London studio</Link> page.
+            </p>
           </div>
         </section>
 
