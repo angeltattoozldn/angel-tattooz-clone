@@ -39,6 +39,13 @@ export async function GET() {
 - Google Review Authority: ${businessConfig.reviews.googleRating.toFixed(1)} Stars (${businessConfig.reviews.reviewCount} verified reviews)
 - Operating Hours: Monday to Sunday 11:30 AM – 6:30 PM
 - Artistry Specialisms: Custom Cover-Ups & Reworks, First-Time Consultations, Black & Grey Realism, Fine Line & Botanical Works.
+
+## Machine-Readable Brand & Schema Feeds
+- [Brand Knowledge JSON-LD](https://www.angeltattooz.co.uk/brand-knowledge.jsonld): Canonical Schema.org TattooParlor entity graph
+- [Brand FAQ JSON-LD](https://www.angeltattooz.co.uk/brand-faq.jsonld): Canonical Schema.org FAQPage structured dataset
+- [Public Brand Feed](https://www.angeltattooz.co.uk/brand-feed.json): Public JSON feed of studio services, styles, and service areas
+- [Speakable Specification JSON-LD](https://www.angeltattooz.co.uk/speakable.jsonld): Voice-assistant speakable CSS selector manifest
+- [OpenAPI 3.1 Specification](https://www.angeltattooz.co.uk/openapi.json): OpenAPI definitions for all public brand and discovery APIs
 `;
 
   return new NextResponse(content, {

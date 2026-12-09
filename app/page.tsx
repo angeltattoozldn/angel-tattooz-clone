@@ -5,7 +5,7 @@ import Link from "next/link"
 import dynamic from "next/dynamic"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { generateWebSiteSchema } from "@/lib/schema"
+import { generateSpeakableWebPageSchema, generateWebSiteSchema } from "@/lib/schema"
 import { BackgroundVideo } from "@/components/background-video"
 import { NewsletterForm } from "@/components/newsletter-form"
 
@@ -27,12 +27,23 @@ export const metadata: Metadata = {
 };
 export default function Home() {
   const websiteSchema = generateWebSiteSchema()
+  const speakableSchema = generateSpeakableWebPageSchema({
+    url: "https://www.angeltattooz.co.uk/",
+    name: "Angel Tattooz | Premier Tattoo Studio in North London",
+    description:
+      "Angel Tattooz is a premier custom tattoo studio in Cockfosters, North London. We specialize in bespoke designs, cover-ups, and fine line art.",
+    cssSelector: ["h1", "h2", "[data-speakable='true']"],
+  })
 
   return (
     <div className="flex flex-col min-h-screen bg-[#121212]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
       />
       <SiteHeader />
 
@@ -383,7 +394,10 @@ export default function Home() {
 
             {/* Text Content - Width restricted to 60% approx to match design */}
             <div className="max-w-200 mb-8 px-10">
-              <p className="text-white font-sans text-[16px] font-normal leading-[1.8] tracking-wide">
+              <p
+                data-speakable="true"
+                className="text-white font-sans text-[16px] font-normal leading-[1.8] tracking-wide"
+              >
                 At Angel Tattooz, we are dedicated to creating unforgettable tattoo experiences.
                 Our passion for the craft ensures you leave with a unique piece of art.
                 We believe every tattoo tells a story—whether it’s a memory, milestone, or personal expression.

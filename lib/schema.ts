@@ -137,14 +137,79 @@ export interface HowTo {
   }>
 }
 
-export interface VideoObject {
-  "@context": string
-  "@type": string
+export interface SpeakableSpecification {
+  "@type": "SpeakableSpecification"
+  cssSelector: string[]
+}
+
+export interface SpeakableWebPage {
+  "@context": "https://schema.org"
+  "@type": "WebPage"
+  "@id": string
+  url: string
+  name: string
+  description?: string
+  inLanguage: string
+  isPartOf?: {
+    "@type": "WebSite"
+    "@id": string
+    url: string
+    name: string
+  }
+  about?: {
+    "@id": string
+  }
+  speakable: SpeakableSpecification
+}
+
+export interface VideoObjectClip {
+  "@type": "Clip"
+  name: string
+  startOffset: number
+  endOffset?: number
+  url?: string
+}
+
+export interface VideoObjectInput {
   name: string
   description: string
-  thumbnailUrl: string
+  thumbnailUrl: string | string[]
   uploadDate: string
-  contentUrl: string
+  contentUrl?: string
+  embedUrl?: string
+  duration?: string
+  inLanguage?: string
+  transcript?: string
+  hasPart?: Array<{
+    name: string
+    startOffset: number
+    endOffset?: number
+    url?: string
+  }>
+}
+
+export interface VideoObject {
+  "@context": "https://schema.org"
+  "@type": "VideoObject"
+  name: string
+  description: string
+  thumbnailUrl: string | string[]
+  uploadDate: string
+  contentUrl?: string
+  embedUrl?: string
+  duration?: string
+  inLanguage: string
+  transcript?: string
+  publisher: {
+    "@type": "TattooParlor"
+    "@id": string
+    name: string
+    logo: {
+      "@type": "ImageObject"
+      url: string
+    }
+  }
+  hasPart?: VideoObjectClip[]
 }
 
 export function generateTattooParlorSchema() {
@@ -152,7 +217,8 @@ export function generateTattooParlorSchema() {
     "@context": "https://schema.org",
     "@type": "TattooParlor",
     "name": businessConfig.name,
-    "image": "https://www.angeltattooz.co.uk/logo.png",
+    "image": "https://www.angeltattooz.co.uk/images/ogg.jpg",
+    "logo": "https://www.angeltattooz.co.uk/angel-tattooz-logo-primary.svg",
     "@id": "https://www.angeltattooz.co.uk/#tattooparlor",
     "url": "https://www.angeltattooz.co.uk/",
     "telephone": businessConfig.telephoneClean,
@@ -306,13 +372,16 @@ export function generateServiceSchema(service: {
   }
 }
 
-export function generateFAQSchema(faqs: Array<{ question: string; answer: string }>): FAQPage {
+export function generateFAQSchema(
+  faqs: Array<{ question: string; answer: string }>,
+  speakableSelectors: string[] = ["h1", "h2", "h3"]
+): FAQPage {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["h2", "h3", ".faq-question", ".faq-answer"],
+      cssSelector: speakableSelectors,
     },
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
@@ -322,6 +391,111 @@ export function generateFAQSchema(faqs: Array<{ question: string; answer: string
         text: faq.answer,
       },
     })),
+  }
+}
+
+export function generateSpeakableWebPageSchema(page: {
+  url: string
+  name: string
+  description?: string
+  cssSelector?: string[]
+}): SpeakableWebPage {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${page.url.replace(/\/$/, "")}/#webpage`,
+    url: page.url,
+    name: page.name,
+    ...(page.description && { description: page.description }),
+    inLanguage: "en-GB",
+    isPartOf: {
+      "@type": "WebSite",
+      "@id": "https://www.angeltattooz.co.uk/#website",
+      url: "https://www.angeltattooz.co.uk/",
+      name: businessConfig.name,
+    },
+    about: {
+      "@id": "https://www.angeltattooz.co.uk/#tattooparlor",
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: page.cssSelector ?? ["h1", "h2", "[data-speakable='true']"],
+    },
+  }
+}
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})?)?$/
+const HTTPS_URL_RE = /^https:\/\/[^\s]+$/
+
+function isVerifiedHttpsUrl(value?: string): value is string {
+  if (!value || !HTTPS_URL_RE.test(value.trim())) return false
+  const lower = value.toLowerCase()
+  return !lower.includes("example.com") && !lower.includes("placeholder") && !lower.includes("todo")
+}
+
+/**
+ * Generates a Schema.org VideoObject JSON-LD payload ONLY when all required
+ * verified video fields are provided. Returns null rather than emitting
+ * incomplete or placeholder video structured data.
+ */
+export function generateVideoObjectSchema(
+  video?: VideoObjectInput | null
+): VideoObject | null {
+  if (!video) return null
+  const name = video.name?.trim()
+  const description = video.description?.trim()
+  const uploadDate = video.uploadDate?.trim()
+  const thumbnails = Array.isArray(video.thumbnailUrl)
+    ? video.thumbnailUrl.filter(isVerifiedHttpsUrl)
+    : isVerifiedHttpsUrl(video.thumbnailUrl)
+      ? [video.thumbnailUrl.trim()]
+      : []
+
+  const hasValidMedia =
+    isVerifiedHttpsUrl(video.contentUrl) || isVerifiedHttpsUrl(video.embedUrl)
+
+  if (
+    !name ||
+    !description ||
+    !uploadDate ||
+    !ISO_DATE_RE.test(uploadDate) ||
+    thumbnails.length === 0 ||
+    !hasValidMedia
+  ) {
+    return null
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: thumbnails.length === 1 ? thumbnails[0] : thumbnails,
+    uploadDate,
+    ...(isVerifiedHttpsUrl(video.contentUrl) && { contentUrl: video.contentUrl.trim() }),
+    ...(isVerifiedHttpsUrl(video.embedUrl) && { embedUrl: video.embedUrl.trim() }),
+    ...(video.duration && { duration: video.duration }),
+    inLanguage: video.inLanguage || "en-GB",
+    ...(video.transcript && { transcript: video.transcript }),
+    publisher: {
+      "@type": "TattooParlor",
+      "@id": "https://www.angeltattooz.co.uk/#tattooparlor",
+      name: businessConfig.name,
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.angeltattooz.co.uk/angel-tattooz-logo-primary.svg",
+      },
+    },
+    ...(video.hasPart &&
+      video.hasPart.length > 0 && {
+        hasPart: video.hasPart.map((clip) => ({
+          "@type": "Clip" as const,
+          name: clip.name,
+          startOffset: clip.startOffset,
+          ...(typeof clip.endOffset === "number" && { endOffset: clip.endOffset }),
+          ...(isVerifiedHttpsUrl(clip.url) && { url: clip.url.trim() }),
+        })),
+      }),
   }
 }
 
