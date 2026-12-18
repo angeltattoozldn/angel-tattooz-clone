@@ -4,7 +4,12 @@ import { notFound } from "next/navigation"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { SchemaScript } from "@/components/schema-script"
-import { generateBreadcrumbs, generateFAQSchema, generateServiceSchema } from "@/lib/schema"
+import {
+  generateBreadcrumbs,
+  generateFAQSchema,
+  generateImageGallerySchema,
+  generateServiceSchema,
+} from "@/lib/schema"
 import { getServiceAreaBySlug } from "@/config/service-areas.config"
 import { AREA_SERVICE_PAGES, getAreaServicePage } from "@/config/area-service-pages.config"
 import {
@@ -38,7 +43,7 @@ export async function generateMetadata({
   if (!page) return { title: "Page Not Found" }
   const url = `${BASE}/areas/${slug}/${service}/`
   return {
-    title: page.metaTitle,
+    title: { absolute: page.metaTitle },
     description: page.metaDescription,
     alternates: { canonical: url },
     openGraph: {
@@ -69,6 +74,15 @@ export default async function AreaServicePage({ params }: { params: Promise<{ sl
     area: area.name,
   })
   const faqSchema = generateFAQSchema(page.faqs)
+  const imageGallerySchema = generateImageGallerySchema({
+    pageUrl: `${BASE}/areas/${slug}/${service}/`,
+    name: `${page.serviceName} for ${area.name} — Studio Work`,
+    description: page.metaDescription,
+    images: [
+      { src: page.heroImage.src, alt: page.heroImage.alt, name: `${page.serviceName} in ${area.name}` },
+      ...page.gallery.map((img) => ({ src: img.src, alt: img.alt, name: img.alt })),
+    ],
+  })
   const loc = `area_${slug}_${service}`
 
   return (
@@ -76,6 +90,7 @@ export default async function AreaServicePage({ params }: { params: Promise<{ sl
       <SchemaScript schema={breadcrumbSchema} />
       <SchemaScript schema={serviceSchema} />
       <SchemaScript schema={faqSchema} />
+      {imageGallerySchema && <SchemaScript schema={imageGallerySchema} />}
       <SiteHeader />
       <main className="flex-1">
         <LandingHero

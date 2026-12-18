@@ -22,7 +22,7 @@ const description =
   "Angel Tattooz is a North London tattoo studio at Station Parade, Cockfosters, next to Cockfosters Underground. Custom, realism, fine-line and cover-up tattoos. Book a consultation."
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: url },
   openGraph: {
@@ -77,8 +77,7 @@ const styleLinks = [
 
 export default function NorthLondonPage() {
   const breadcrumbSchema = generateBreadcrumbs([
-    { name: "Home", url: BASE },
-    { name: "Areas", url: `${BASE}/areas-we-serve/` },
+    { name: "Home", url: `${BASE}/` },
     { name: "North London" },
   ])
   const serviceSchema = generateServiceSchema({

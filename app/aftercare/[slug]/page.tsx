@@ -202,7 +202,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return {
-    title: `${guide.title} | Angel Tattooz Aftercare`,
+    title: `${guide.title} | Aftercare`,
     description: guide.description,
     alternates: {
       canonical: `https://www.angeltattooz.co.uk/aftercare/${slug}/`,
@@ -219,8 +219,8 @@ export default async function AftercarePage({ params }: { params: Promise<{ slug
   }
 
   const breadcrumbSchema = generateBreadcrumbs([
-    { name: "Home", url: "https://www.angeltattooz.co.uk" },
-    { name: "Aftercare", url: "https://www.angeltattooz.co.uk/aftercare" },
+    { name: "Home", url: "https://www.angeltattooz.co.uk/" },
+    { name: "Aftercare", url: "https://www.angeltattooz.co.uk/aftercare/" },
     { name: guide.title },
   ])
 

@@ -1,5 +1,6 @@
 import { BUSINESS_CONFIG } from "@/config/business.config"
 import { SERVICE_AREAS } from "@/config/service-areas.config"
+import { getStructuredPriceSpecifications } from "@/lib/schema"
 import { NextResponse } from "next/server"
 
 export async function GET() {
@@ -22,6 +23,11 @@ export async function GET() {
         email: BUSINESS_CONFIG.contact.email,
       },
       hours: BUSINESS_CONFIG.openingHours,
+      parking: BUSINESS_CONFIG.parking,
+      pricing: {
+        ...BUSINESS_CONFIG.pricing,
+        priceSpecifications: getStructuredPriceSpecifications(),
+      },
     },
     services: [
       {

@@ -205,7 +205,8 @@ export default function Home() {
           <div className="absolute inset-0 z-0">
             <Image
               src="/images/home/newsletter.webp"
-              alt="Newsletter Background"
+              alt=""
+              aria-hidden="true"
               fill
               sizes="(max-width: 1024px) 100vw, 1200px"
               className="object-cover object-center"
@@ -373,7 +374,8 @@ export default function Home() {
             <div className="mb-4 w-25 h-20 absolute top-0 left-1/2">
               <Image
                 src="/images/home/decoration.webp"
-                alt="Decoration"
+                alt=""
+                aria-hidden="true"
                 fill
                 sizes="100px"
                 className="object-contain"
@@ -602,7 +604,7 @@ function InstagramCard({ bgImage, link }: { bgImage: string, link: string }) {
       {/* Background Image */}
       <Image
         src={bgImage}
-        alt="Instagram Post"
+        alt="Recent custom tattoo artwork from Angel Tattooz on Instagram"
         fill
         sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw"
         className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -616,7 +618,8 @@ function InstagramCard({ bgImage, link }: { bgImage: string, link: string }) {
         <div className="relative w-28 h-28"> {/* Increased size */}
           <Image
             src="/images/home/ig-btn-02.webp"
-            alt="Instagram"
+            alt=""
+            aria-hidden="true"
             fill
             sizes="112px"
             className="object-contain drop-shadow-lg"

@@ -146,7 +146,7 @@ export const AREA_SERVICE_PAGES: AreaServicePage[] = [
         heading: "Designing the new piece",
         paragraphs: [
           "Good cover-ups use strategic shading, composition and, where it helps, bolder subject matter to hide old ink. We design the new tattoo around the old one rather than simply drawing over it.",
-          "For more on how we approach cover-ups, see our main cover-up tattoo page and our best cover-up studio guide.",
+          "For more on how we approach cover-ups, see our main cover-up tattoo service page.",
         ],
       },
     ],
@@ -202,7 +202,7 @@ export const AREA_SERVICE_PAGES: AreaServicePage[] = [
     canonicalServiceHref: "/services/cover-up-tattoos/",
     canonicalServiceLabel: "Cover-up tattoo service page",
     related: [
-      { label: "Best tattoo cover-up studio guide", href: "/best-tattoo-cover-up-studio-london/" },
+      { label: "Cover-up tattoos London (full service guide)", href: "/services/cover-up-tattoos/" },
       { label: "Black & grey realism", href: "/styles/black-and-grey-realism/" },
       { label: "Fine-line tattoos in Barnet", href: "/areas/barnet/fine-line-tattoos/" },
       { label: "Custom tattoo design", href: "/services/custom-tattoo-design/" },

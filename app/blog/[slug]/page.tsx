@@ -55,8 +55,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const cleanTitle = normalizePostTitle(post.title);
   const cleanExcerpt = post.excerpt ? post.excerpt.replace(/\b2024\b/g, "2026") : "Read the latest from Angel Tattooz.";
 
+  const hasBrandInTitle = /angel\s+tattooz/i.test(cleanTitle);
+
   return {
-    title: `${cleanTitle}`,
+    title: hasBrandInTitle ? { absolute: cleanTitle } : cleanTitle,
     description: cleanExcerpt,
     alternates: {
       canonical: `https://www.angeltattooz.co.uk/blog/${slug}/`,
@@ -245,7 +247,7 @@ export default async function DynamicBlogPostPage({ params }: PageProps) {
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link
-                    href="/best-tattoo-cover-up-studio-london/"
+                    href="/services/cover-up-tattoos/"
                     className="text-zinc-200 hover:text-[#c2a278] transition-colors block leading-snug"
                   >
                     ✦ <span className="underline decoration-zinc-700 hover:decoration-[#c2a278]">our specialized cover-up process in North London</span>
