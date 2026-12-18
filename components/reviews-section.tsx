@@ -1,54 +1,19 @@
-"use client"
-
+import { connection } from "next/server"
 import { Star, ExternalLink, MessageSquarePlus } from "lucide-react"
-import { BUSINESS_CONFIG } from "@/config/business.config"
-
-interface ReviewItem {
-  name: string
-  rating: number
-  date: string
-  tag: string
-  comment: string
-}
-
-const REVIEWS: ReviewItem[] = [
-  {
-    name: "Lisa Edwards",
-    rating: 5,
-    date: "Verified Google Review",
-    tag: "Custom Design",
-    comment:
-      "Absolutely in love with my new piece! The whole experience was incredibly comfortable. Angel Tattooz definitely lives up to the 'Ready To Get Inked' motto! The artist listened to every detail of what I wanted.",
-  },
-  {
-    name: "David Lee",
-    rating: 5,
-    date: "Verified Google Review",
-    tag: "Fine Line & Realism",
-    comment:
-      "I'd been wanting a tattoo for years but was nervous to find the right artist. From the moment I walked into Angel Tattooz, I knew I was in good hands. The fine line detail and precision is phenomenal.",
-  },
-  {
-    name: "Sarah Jenkins",
-    rating: 5,
-    date: "Verified Google Review",
-    tag: "Custom Sleeve",
-    comment:
-      "Had a large custom piece done and the artistry blew me away. Super clean studio, calming atmosphere, and genuinely welcoming artists. Couldn't recommend them highly enough to anyone in London!",
-  },
-  {
-    name: "Michael Roberts",
-    rating: 5,
-    date: "Verified Google Review",
-    tag: "Cover-Up Tattoo",
-    comment:
-      "Transformed an old tattoo into an absolute masterpiece. The consultation was thorough and the execution was flawless. Hands down the best tattoo studio in North London.",
-  },
-]
+import {
+  GOOGLE_LISTING_META,
+  GOOGLE_REVIEWS_POOL,
+  selectRandomGoogleReviews,
+} from "@/data/google-reviews"
 
 function GoogleGIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
       <path
         fill="#4285F4"
         d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
@@ -69,12 +34,17 @@ function GoogleGIcon({ className = "w-5 h-5" }: { className?: string }) {
   )
 }
 
-function StarRating({ count = 5 }: { count?: number }) {
+function StarRating({ count }: { count: number }) {
   return (
-    <div className="flex items-center gap-1" role="img" aria-label={`${count} out of 5 stars`}>
+    <div
+      className="flex items-center gap-1"
+      role="img"
+      aria-label={`${count} out of 5 stars`}
+    >
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
+          aria-hidden="true"
           className={`w-4 h-4 ${
             i < count
               ? "text-[#FBBC05] fill-[#FBBC05]"
@@ -86,108 +56,191 @@ function StarRating({ count = 5 }: { count?: number }) {
   )
 }
 
-export function ReviewsSection() {
-  const { googleRating, reviewCount, googleReviewUrl } = BUSINESS_CONFIG.reviews
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return "?"
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+}
+
+export function ReviewsSectionFallback() {
+  return (
+    <section
+      className="relative bg-[#121212] py-20 px-4 border-t border-white/5"
+      aria-label="Loading Google reviews"
+    >
+      <div className="container mx-auto max-w-285">
+        <div className="h-24 max-w-md mx-auto rounded-lg bg-zinc-900/50 mb-12" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <div
+              key={idx}
+              className="h-64 rounded-xl bg-zinc-900/40 border border-white/5"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+interface ReviewsSectionProps {
+  /** Number of random reviews to display per request (default 6). */
+  count?: number
+}
+
+/**
+ * Server-rendered Google reviews showcase.
+ * Picks a fresh random subset from the curated verbatim Google reviews pool on
+ * every request with zero client JS and CSS-only animations.
+ * Intentionally emits NO Review or AggregateRating JSON-LD.
+ */
+export async function ReviewsSection({ count = 6 }: ReviewsSectionProps) {
+  await connection()
+
+  const reviews = selectRandomGoogleReviews(count)
+  const { rating, totalReviews, listingUrl, writeReviewUrl } = GOOGLE_LISTING_META
 
   return (
-    <section className="relative bg-[#121212] py-20 px-4 border-t border-white/5" id="reviews">
+    <section
+      className="relative bg-[#121212] py-20 px-4 border-t border-white/5"
+      id="reviews"
+      aria-labelledby="google-reviews-heading"
+    >
       <div className="container mx-auto max-w-285">
-
         {/* Section Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 mb-4">
             <GoogleGIcon className="w-4 h-4" />
-            <span className="text-xs font-semibold tracking-wider text-zinc-300 uppercase">
+            <span className="text-xs font-semibold tracking-wider text-zinc-200 uppercase">
               Google Reviews
             </span>
           </div>
 
-          <h2 className="text-[#FAD5E6] font-hey text-[45px] md:text-[65px] leading-none font-normal mb-4">
+          <h2
+            id="google-reviews-heading"
+            className="text-[#FAD5E6] font-hey text-[45px] md:text-[65px] leading-none font-normal mb-4"
+          >
             Ink-Credible Stories
           </h2>
 
-          {/* Rating Summary Bar */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-sm md:text-base text-zinc-300">
-            <span className="font-bold text-white text-lg">{googleRating.toFixed(1)}</span>
-            <div className="flex items-center gap-1">
+          {/* True Live Google Listing Summary */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-sm md:text-base text-zinc-200">
+            <span className="font-bold text-white text-lg">
+              {rating.toFixed(1)}
+            </span>
+            <div
+              className="flex items-center gap-1"
+              role="img"
+              aria-label={`Rated ${rating.toFixed(1)} out of 5 stars on Google`}
+            >
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-5 h-5 text-[#FBBC05] fill-[#FBBC05]" />
+                <Star
+                  key={i}
+                  aria-hidden="true"
+                  className="w-5 h-5 text-[#FBBC05] fill-[#FBBC05]"
+                />
               ))}
             </div>
-            <span className="text-zinc-400">·</span>
-            <span className="text-zinc-300 font-medium">Over {reviewCount}+ Five-Star Reviews</span>
+            <span className="text-zinc-500" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={listingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-200 font-medium underline decoration-white/30 underline-offset-4 hover:text-[#FAD5E6] hover:decoration-[#FAD5E6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4C59D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212] rounded-xs"
+            >
+              {totalReviews} Google Reviews
+            </a>
           </div>
+
+          <p className="mt-2 text-xs md:text-sm text-zinc-400">
+            Showing {reviews.length} of {GOOGLE_REVIEWS_POOL.length} curated client reviews from our live Google listing
+          </p>
         </div>
 
-        {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {REVIEWS.map((review, idx) => (
-            <div
-              key={idx}
-              className="bg-zinc-900/60 border border-white/10 rounded-xl p-6 md:p-8 flex flex-col justify-between hover:border-[#D4C59D]/40 transition-all duration-300 hover:shadow-lg hover:shadow-black/50"
+        {/* Reviews Grid (mobile-first: 1 col -> 2 cols -> 3 cols) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {reviews.map((review, idx) => (
+            <article
+              key={review.id}
+              style={{ animationDelay: `${idx * 60}ms` }}
+              className="review-card-animate bg-zinc-900/60 border border-white/10 rounded-xl p-6 flex flex-col justify-between hover:border-[#D4C59D]/40 transition-colors duration-300"
             >
-              <div>
-                {/* Header with stars & badge */}
-                <div className="flex items-center justify-between mb-4">
-                  <StarRating count={review.rating} />
-                  <span className="text-xs font-medium px-2.5 py-1 rounded bg-[#FAD5E6]/10 text-[#FAD5E6] border border-[#FAD5E6]/20">
-                    {review.tag}
-                  </span>
+              <figure className="flex flex-col flex-1 justify-between">
+                <div>
+                  {/* Stars & Relative Date */}
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <StarRating count={review.rating} />
+                    <span className="text-xs text-zinc-400">
+                      {review.relativeDate}
+                    </span>
+                  </div>
+
+                  {/* Verbatim Review Text */}
+                  <blockquote className="text-zinc-200 font-sans text-[15px] font-normal leading-relaxed mb-6 whitespace-pre-line">
+                    &ldquo;{review.text}&rdquo;
+                  </blockquote>
                 </div>
 
-                {/* Review Text */}
-                <p className="text-zinc-200 font-sans text-[15px] md:text-[16px] font-normal leading-relaxed mb-6">
-                  &ldquo;{review.comment}&rdquo;
-                </p>
-              </div>
-
-              {/* Author Info */}
-              <div className="flex items-center justify-between pt-4 border-t border-white/5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#D4C59D]/20 text-[#D4C59D] font-bold flex items-center justify-center text-sm border border-[#D4C59D]/30">
-                    {review.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
+                {/* Author & Google Attribution */}
+                <figcaption className="flex items-center justify-between gap-3 pt-4 border-t border-white/5">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      aria-hidden="true"
+                      className="w-10 h-10 shrink-0 rounded-full bg-[#D4C59D]/20 text-[#D4C59D] font-bold flex items-center justify-center text-sm border border-[#D4C59D]/30"
+                    >
+                      {getInitials(review.author)}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-white font-semibold text-sm leading-tight truncate">
+                        {review.author}
+                      </p>
+                      <p className="text-xs text-zinc-400 flex items-center gap-1.5 mt-0.5">
+                        <GoogleGIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span>Google Review</span>
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-white font-semibold text-base leading-tight">
-                      {review.name}
-                    </h3>
-                    <p className="text-xs text-zinc-400 flex items-center gap-1.5 mt-0.5">
-                      <GoogleGIcon className="w-3.5 h-3.5" />
-                      {review.date}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  <a
+                    href={review.listingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${review.author}'s review on Google`}
+                    className="shrink-0 text-xs text-zinc-400 hover:text-[#D4C59D] transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4C59D] focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900 rounded-xs"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="sr-only">Open on Google</span>
+                  </a>
+                </figcaption>
+              </figure>
+            </article>
           ))}
         </div>
 
-        {/* Action Buttons: View on Google & Leave a Review */}
+        {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
           <a
-            href={googleReviewUrl}
+            href={listingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D4C59D] text-zinc-950 font-semibold text-[15px] py-3.5 px-8 rounded-[3px] tracking-wide transition-all duration-300 hover:bg-white hover:text-black shadow-md"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D4C59D] text-zinc-950 font-semibold text-[15px] py-3.5 px-8 rounded-[3px] tracking-wide transition-colors duration-300 hover:bg-white hover:text-black shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4C59D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
           >
-            <MessageSquarePlus className="w-4 h-4" />
-            Write a Google Review
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            Read All {totalReviews} Reviews on Google
           </a>
 
           <a
-            href={BUSINESS_CONFIG.reviews.googleMapsUrl}
+            href={writeReviewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent text-[#FAD5E6] border border-[#FAD5E6]/40 font-semibold text-[15px] py-3.5 px-8 rounded-[3px] tracking-wide transition-all duration-300 hover:bg-[#FAD5E6]/10 hover:border-[#FAD5E6]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent text-[#FAD5E6] border border-[#FAD5E6]/40 font-semibold text-[15px] py-3.5 px-8 rounded-[3px] tracking-wide transition-colors duration-300 hover:bg-[#FAD5E6]/10 hover:border-[#FAD5E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAD5E6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
           >
-            <ExternalLink className="w-4 h-4" />
-            Read All Reviews on Google
+            <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
+            Write a Google Review
           </a>
         </div>
-
       </div>
     </section>
   )

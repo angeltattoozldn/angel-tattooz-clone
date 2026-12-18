@@ -35,9 +35,11 @@ export async function GET() {
 - North London: Cockfosters, Barnet, Southgate, Oakwood, Enfield, Finchley, Wood Green, Muswell Hill.
 - South Hertfordshire: Potters Bar, Hadley Wood, Hatfield, Welwyn Garden City, Brookmans Park, Borehamwood.
 
-## Verified Reputation & Operations
-- Google Review Authority: ${businessConfig.reviews.googleRating.toFixed(1)} Stars (${businessConfig.reviews.reviewCount} verified reviews)
+## Verified Reputation, Pricing, Parking & Operations
+- Google Business Profile: ${businessConfig.reviews.googleRating.toFixed(1)} out of 5 (${businessConfig.reviews.reviewCount} Google reviews as of December 2026) — ${businessConfig.reviews.googleMapsUrl}
 - Operating Hours: Monday to Sunday 11:30 AM – 6:30 PM
+- Guide Pricing: Minimum ${businessConfig.pricing.minimum}, hourly ${businessConfig.pricing.hourly}, daily ${businessConfig.pricing.daily} depending on style and detail; ${businessConfig.pricing.deposit} deposit required to secure your appointment.
+- Parking: ${businessConfig.parking.summary}
 - Artistry Specialisms: Custom Cover-Ups & Reworks, First-Time Consultations, Black & Grey Realism, Fine Line & Botanical Works.
 
 ## Machine-Readable Brand & Schema Feeds

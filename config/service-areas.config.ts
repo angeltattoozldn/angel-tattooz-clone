@@ -34,7 +34,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       tube: "Cockfosters Station (Piccadilly Line) is minutes' walk from the studio. High Barnet Station (Northern Line) is about 1.9 miles away in a straight line.",
       bus: "Route 384 runs between Barnet and Cockfosters Station, minutes' walk from the studio",
       car: "Easy access via A111 Cockfosters Road",
-      parking: "Parking nearby; check signs, restrictions apply",
+      parking: "Pay and display outside on Station Parade (free on Sundays), plus free parking on nearby side roads",
     },
     localFAQs: [
       {
@@ -45,7 +45,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: "Is there parking near your Barnet studio?",
         answer:
-          "There is parking nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.",
+          "Pay and display parking is available directly outside on Station Parade (free on Sundays), and parking is free on nearby side roads.",
       },
       {
         question: "Do you serve walk-in customers in Barnet?",
@@ -78,7 +78,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       tube: "Cockfosters Station (Piccadilly Line) - 3 minute walk",
       bus: "Routes 298, 384 - Stop at Cockfosters Station",
       car: "Easy access via A111 Cockfosters Road",
-      parking: "Parking nearby; check signs, restrictions apply",
+      parking: "Pay and display outside on Station Parade (free on Sundays), plus free parking on nearby side roads",
     },
     localFAQs: [
       {
@@ -88,7 +88,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       },
       {
         question: "Can I park at your Cockfosters location?",
-        answer: "There is parking nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.",
+        answer: "Pay and display parking is available directly outside on Station Parade (free on Sundays), and parking is free on nearby side roads.",
       },
       {
         question: "Do you offer consultations in Cockfosters?",
@@ -120,7 +120,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       tube: "Southgate Station (Piccadilly Line) - Two stops to Cockfosters, then 3 min walk",
       bus: "Routes 298 and 299 connect Southgate and Cockfosters Station",
       car: "10 minute drive via A111",
-      parking: "Parking nearby; check signs, restrictions apply",
+      parking: "Pay and display outside on Station Parade (free on Sundays), plus free parking on nearby side roads",
     },
     localFAQs: [
       {
@@ -160,7 +160,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     transport: {
       bus: "Buses (routes 298, 299 and 384) and the Piccadilly line serve Cockfosters Station; use the TfL Journey Planner for your route from Enfield",
       car: "15 minute drive via A110",
-      parking: "Parking nearby; check signs, restrictions apply",
+      parking: "Pay and display outside on Station Parade (free on Sundays), plus free parking on nearby side roads",
     },
     localFAQs: [
       {
@@ -203,7 +203,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       train: "Potters Bar Station to Hadley Wood, then bus 298 to Cockfosters",
       bus: "Route 298 from Potters Bar to Cockfosters - 15 minutes",
       car: "A short drive; journey time varies with traffic",
-      parking: "Parking nearby; check signs, restrictions apply",
+      parking: "Pay and display outside on Station Parade (free on Sundays), plus free parking on nearby side roads",
     },
     localFAQs: [
       {
@@ -246,7 +246,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       tube: "Northern Line to High Barnet, which is about 1.9 miles from the studio in a straight line",
       bus: "Buses (routes 298, 299 and 384) and the Piccadilly line serve Cockfosters Station; use the TfL Journey Planner for your route from Finchley",
       car: "18 minute drive via A1000",
-      parking: "Parking nearby; check signs, restrictions apply",
+      parking: "Pay and display outside on Station Parade (free on Sundays), plus free parking on nearby side roads",
     },
     localFAQs: [
       {
@@ -286,7 +286,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     transport: {
       bus: "Multiple routes connect via Barnet or Potters Bar",
       car: "20 minute drive via A1/A1000",
-      parking: "Parking nearby; check signs, restrictions apply",
+      parking: "Pay and display outside on Station Parade (free on Sundays), plus free parking on nearby side roads",
     },
     localFAQs: [
       {
@@ -326,7 +326,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     transport: {
       train: "Great Northern and Thameslink services connect Hertfordshire to nearby stations",
       car: "Easy access via A1(M), M25, A1000",
-      parking: "Parking nearby; check signs, restrictions apply",
+      parking: "Pay and display outside on Station Parade (free on Sundays), plus free parking on nearby side roads",
     },
     localFAQs: [
       {

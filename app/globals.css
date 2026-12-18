@@ -201,3 +201,24 @@
   white-space: nowrap;
   border-width: 0;
 }
+
+@keyframes review-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.review-card-animate {
+  animation: review-card-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-card-animate {
+    animation: none;
+  }
+}

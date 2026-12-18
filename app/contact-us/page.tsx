@@ -107,13 +107,36 @@ export default function ContactPage() {
 
             </div>
 
-            {/* Opening Hours Banner in Contact */}
-            <div className="mt-16 pt-12 border-t border-white/10 max-w-xl mx-auto text-center font-sans">
-              <h3 className="text-[#FAD5E6] font-hey text-[36px] mb-4">Opening Hours</h3>
-              <p className="text-zinc-300 text-[18px]">
-                <strong className="text-white">Monday – Sunday:</strong> {BUSINESS_CONFIG.openingHours.monday}
-              </p>
-              <p className="text-zinc-300 text-[16px] leading-relaxed mt-4">{BUSINESS_CONFIG.walkInNote}</p>
+            {/* Opening Hours, Parking & Pricing in Contact */}
+            <div className="mt-16 pt-12 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-8 font-sans">
+              <div className="rounded-xl border border-white/10 bg-zinc-900/60 p-6 text-center">
+                <h3 className="text-[#FAD5E6] font-hey text-[34px] leading-tight mb-3">Opening Hours</h3>
+                <p className="text-zinc-200 text-[16px]">
+                  <strong className="text-white">Monday – Sunday:</strong> {BUSINESS_CONFIG.openingHours.monday}
+                </p>
+                <p className="text-zinc-400 text-sm leading-relaxed mt-3">{BUSINESS_CONFIG.walkInNote}</p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-zinc-900/60 p-6 text-center">
+                <h3 className="text-[#FAD5E6] font-hey text-[34px] leading-tight mb-3">Parking</h3>
+                <ul className="space-y-1.5 text-zinc-200 text-[15px] leading-relaxed">
+                  {BUSINESS_CONFIG.parking.details.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-zinc-900/60 p-6 text-center">
+                <h3 className="text-[#FAD5E6] font-hey text-[34px] leading-tight mb-3">Guide Pricing</h3>
+                <ul className="space-y-1.5 text-zinc-200 text-[15px] leading-relaxed">
+                  <li><strong className="text-white">Minimum:</strong> {BUSINESS_CONFIG.pricing.minimum}</li>
+                  <li><strong className="text-white">Hourly:</strong> {BUSINESS_CONFIG.pricing.hourly}</li>
+                  <li><strong className="text-white">Daily:</strong> {BUSINESS_CONFIG.pricing.daily}</li>
+                </ul>
+                <p className="text-zinc-400 text-xs leading-relaxed mt-3">
+                  Depending on style and detail. {BUSINESS_CONFIG.pricing.deposit} deposit to secure your appointment.
+                </p>
+              </div>
             </div>
           </div>
         </section>

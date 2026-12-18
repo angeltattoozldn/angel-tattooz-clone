@@ -268,8 +268,44 @@ export default function BookPage() {
           </div>
         </section>
 
+        {/* Pricing & Parking Essentials */}
+        <section className="py-12 border-t border-white/5">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="grid md:grid-cols-2 gap-6">
+              <Card className="border-zinc-800 bg-[#141414]">
+                <CardContent className="p-6 space-y-3">
+                  <h2 className="text-xl font-semibold text-[#FAD5E6] font-sans">Guide Pricing</h2>
+                  <ul className="space-y-1.5 text-sm text-zinc-200 leading-relaxed">
+                    <li><strong className="text-white">Minimum charge:</strong> {BUSINESS_CONFIG.pricing.minimum}</li>
+                    <li><strong className="text-white">Hourly rate:</strong> {BUSINESS_CONFIG.pricing.hourly}</li>
+                    <li><strong className="text-white">Full-day rate:</strong> {BUSINESS_CONFIG.pricing.daily}</li>
+                    <li><strong className="text-white">Booking deposit:</strong> {BUSINESS_CONFIG.pricing.deposit} to secure your appointment</li>
+                  </ul>
+                  <p className="text-xs text-zinc-400">
+                    Final quotes depend on style, size and detail. Your £50 deposit is deducted from the final cost.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-zinc-800 bg-[#141414]">
+                <CardContent className="p-6 space-y-3">
+                  <h2 className="text-xl font-semibold text-[#FAD5E6] font-sans">Parking &amp; Opening Hours</h2>
+                  <ul className="space-y-1.5 text-sm text-zinc-200 leading-relaxed">
+                    {BUSINESS_CONFIG.parking.details.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <p className="text-xs text-zinc-400">
+                    Open {BUSINESS_CONFIG.hours.display} at Studio A, 15 Station Parade, Cockfosters, EN4 0DL.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
         {/* Booking Form */}
-        <section id="booking-form" className="py-24">
+        <section id="booking-form" className="py-16">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <Card className="border-zinc-800 bg-[#141414]">
               <CardContent className="p-8">

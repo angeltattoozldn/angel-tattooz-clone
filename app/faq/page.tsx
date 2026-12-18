@@ -31,11 +31,24 @@ export default function FAQPage() {
     },
     {
       question: "What are the prices for tattoos?",
-      answer: "Black & White Tattoos: £120 (currently on special offer for £100 for a 1-hour session). Colour Tattoos: £150 (currently on special offer for £130 for a 1-hour session)",
+      answer: "Minimum charge is £60–£80, hourly rate is £80–£130, and full-day sessions are £450–£750 depending on style and detail. A £50 deposit is required to secure your appointment.",
       jsxAnswer: (
         <ul className="list-disc pl-6 space-y-2">
-          <li>Black &amp; White Tattoos: £120 (currently on special offer for £100 for a 1-hour session)</li>
-          <li>Colour Tattoos: £150 (currently on special offer for £130 for a 1-hour session)</li>
+          <li>Minimum charge: £60–£80</li>
+          <li>Hourly rate: £80–£130</li>
+          <li>Full-day rate: £450–£750 (depending on style and detail)</li>
+          <li>Deposit: £50 deposit required to secure your booking (deducted from your final tattoo price)</li>
+        </ul>
+      )
+    },
+    {
+      question: "Where can I park near the studio?",
+      answer: "Pay and display parking is available directly outside on Station Parade, parking is free on nearby side roads, and parking outside on Station Parade is free on Sundays.",
+      jsxAnswer: (
+        <ul className="list-disc pl-6 space-y-2">
+          <li>Pay and display parking directly outside on Station Parade</li>
+          <li>Free parking on nearby side roads</li>
+          <li>Free parking outside on Sundays</li>
         </ul>
       )
     },

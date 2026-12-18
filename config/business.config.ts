@@ -113,6 +113,24 @@ export const businessConfig = {
   },
   walkInNote:
     "Walk-ins are welcome, but we recommend calling or messaging us on WhatsApp before visiting to confirm artist availability and avoid disappointment.",
+  parking: {
+    summary:
+      "Pay and display parking outside on Station Parade (free on Sundays), plus free parking on nearby side roads.",
+    short: "Pay and display outside on Station Parade, free on nearby side roads, and free outside on Sundays.",
+    details: [
+      "Pay and display outside on Station Parade",
+      "Free on nearby side roads",
+      "Free outside on Sundays",
+    ],
+  },
+  pricing: {
+    minimum: "£60–£80",
+    hourly: "£80–£130",
+    daily: "£450–£750",
+    deposit: "£50",
+    summary:
+      "Minimum £60–£80, hourly £80–£130, daily £450–£750 depending on style and detail, with a £50 deposit required to secure your appointment.",
+  },
   relocation: {
     isRelocating: true,
     note: "Studio A, 15 Station Parade, Cockfosters, EN4 0DL — Next door to Costa Coffee",
@@ -128,7 +146,7 @@ export const businessConfig = {
   },
   reviews: {
     googleRating: 5.0,
-    reviewCount: 119,
+    reviewCount: 121,
     googleReviewUrl: "https://g.page/r/CaJWy-nqXoSYEBM/review",
     googleMapsUrl: "https://maps.app.goo.gl/aUofWWXSFmsiukHt5",
   },
