@@ -11,7 +11,7 @@ import { LandingHero, FaqSection, RelatedLinks, StudioInfoCard, CtaBand } from "
 const BASE = "https://www.angeltattooz.co.uk"
 
 export const metadata: Metadata = {
-  title: cfg.metaTitle,
+  title: { absolute: cfg.metaTitle },
   description: cfg.metaDescription,
   alternates: { canonical: `${BASE}/studio-team/` },
   openGraph: {

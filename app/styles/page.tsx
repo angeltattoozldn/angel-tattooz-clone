@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { SchemaScript } from "@/components/schema-script"
-import { generateBreadcrumbs } from "@/lib/schema"
+import { generateBreadcrumbs, generateImageGallerySchema } from "@/lib/schema"
 import { Card, CardContent } from "@/components/ui/card"
 import Link from "next/link"
 import type { Metadata } from "next"
@@ -19,9 +19,21 @@ export const metadata: Metadata = {
 
 export default function StylesPage() {
   const breadcrumbSchema = generateBreadcrumbs([
-    { name: "Home", url: "https://www.angeltattooz.co.uk" },
+    { name: "Home", url: "https://www.angeltattooz.co.uk/" },
     { name: "Styles" },
   ])
+
+  const imageGallerySchema = generateImageGallerySchema({
+    pageUrl: "https://www.angeltattooz.co.uk/styles/",
+    name: "Angel Tattooz Tattoo Styles Portfolio",
+    description:
+      "Representative studio tattoo photography across micro-realism, black and grey realism, Japanese, tribal, portrait, memorial, minimalist, and custom tattoo styles.",
+    images: LANDING_PAGES.map((page) => ({
+      src: page.heroImage.src,
+      alt: page.heroImage.alt,
+      name: `${page.name} Tattoos — Angel Tattooz`,
+    })),
+  })
 
   const styles = [
     {
@@ -92,6 +104,7 @@ export default function StylesPage() {
   return (
     <>
       <SchemaScript schema={breadcrumbSchema} />
+      {imageGallerySchema && <SchemaScript schema={imageGallerySchema} />}
       <SiteHeader />
       <main>
         {/* Hero */}

@@ -210,12 +210,12 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
-                { name: "Custom Tattoo Design", href: "/services/custom-tattoo-design" },
-                { name: "Black & Gray Tattoos", href: "/services/black-gray-tattoos" },
-                { name: "Colour Tattoos", href: "/services/color-tattoos" },
-                { name: "Cover-Up Tattoos", href: "/services/cover-up-tattoos" },
-                { name: "Fine Line Tattoos", href: "/styles/fine-line" },
-                { name: "Realism Tattoos", href: "/styles/realism" },
+                { name: "Custom Tattoo Design", href: "/services/custom-tattoo-design/" },
+                { name: "Black & Gray Tattoos", href: "/services/black-gray-tattoos/" },
+                { name: "Colour Tattoos", href: "/services/color-tattoos/" },
+                { name: "Cover-Up Tattoos", href: "/services/cover-up-tattoos/" },
+                { name: "Fine Line Tattoos", href: "/styles/fine-line/" },
+                { name: "Realism Tattoos", href: "/styles/realism/" },
               ].map((service, index) => (
                 <Link key={index} href={service.href}>
                   <Card className="h-full hover:border-primary transition-colors group">

@@ -88,16 +88,108 @@ export interface BreadcrumbList {
 export interface WebSite {
   "@context": string
   "@type": string
+  "@id": string
   name: string
   url: string
-  potentialAction: {
-    "@type": string
-    target: {
-      "@type": string
-      urlTemplate: string
-    }
-    "query-input": string
+  inLanguage: string
+  publisher: {
+    "@id": string
   }
+}
+
+export interface ImageObjectInput {
+  src: string
+  alt: string
+  name?: string
+  category?: string
+}
+
+export interface ImageObjectSchema {
+  "@type": "ImageObject"
+  "@id": string
+  url: string
+  contentUrl: string
+  name: string
+  caption: string
+  description: string
+  encodingFormat: string
+  creator: {
+    "@type": "TattooParlor"
+    "@id": string
+    name: string
+  }
+  copyrightHolder: {
+    "@type": "TattooParlor"
+    "@id": string
+    name: string
+  }
+  acquireLicensePage: string
+}
+
+export interface ImageGallerySchema {
+  "@context": "https://schema.org"
+  "@type": "ImageGallery"
+  "@id": string
+  url: string
+  name: string
+  description: string
+  inLanguage: string
+  about: {
+    "@id": string
+  }
+  associatedMedia: ImageObjectSchema[]
+}
+
+export interface StructuredPriceSpecification {
+  "@type": "PriceSpecification" | "UnitPriceSpecification"
+  name: string
+  priceCurrency: "GBP"
+  price?: number
+  minPrice?: number
+  maxPrice?: number
+  unitCode?: "HUR" | "DAY"
+  unitText?: "hour" | "day"
+  description: string
+}
+
+export function getStructuredPriceSpecifications(): StructuredPriceSpecification[] {
+  return [
+    {
+      "@type": "PriceSpecification",
+      name: "Minimum Tattoo Charge",
+      priceCurrency: "GBP",
+      minPrice: 60,
+      maxPrice: 80,
+      description: "Minimum studio tattoo charge (£60–£80) depending on style and detail.",
+    },
+    {
+      "@type": "UnitPriceSpecification",
+      name: "Hourly Tattoo Rate",
+      priceCurrency: "GBP",
+      minPrice: 80,
+      maxPrice: 130,
+      unitCode: "HUR",
+      unitText: "hour",
+      description: "Hourly custom tattooing rate (£80–£130/hr) depending on style and detail.",
+    },
+    {
+      "@type": "UnitPriceSpecification",
+      name: "Full-Day Tattoo Session",
+      priceCurrency: "GBP",
+      minPrice: 450,
+      maxPrice: 750,
+      unitCode: "DAY",
+      unitText: "day",
+      description: "Full-day tattoo session rate (£450–£750/day) depending on style and detail.",
+    },
+    {
+      "@type": "PriceSpecification",
+      name: "Appointment Booking Deposit",
+      priceCurrency: "GBP",
+      price: 50,
+      description: "£50 deposit required to secure your tattoo appointment, deducted from the final tattoo cost.",
+    },
+  ]
 }
 
 export interface HowTo {
@@ -198,7 +290,7 @@ export function generateTattooParlorSchema() {
     "@id": "https://www.angeltattooz.co.uk/#tattooparlor",
     "url": "https://www.angeltattooz.co.uk/",
     "telephone": businessConfig.telephoneInternational,
-    "priceRange": "££-£££",
+    "priceRange": "£60-£750",
     "description": "Premier studio-led custom tattoo studio in London, providing medical-grade sterilization, private consultation sanctuaries, and specialized artistry.",
     "hasMap": `https://maps.google.com/?cid=${businessConfig.cid}`,
     "sameAs": [
@@ -263,45 +355,96 @@ export function generateTattooParlorSchema() {
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Specialist Tattoo Services",
+      "name": "Specialist Tattoo Services & Confirmed Studio Pricing",
       "itemListElement": [
         {
           "@type": "Offer",
+          "name": "Small & Fine-Line Custom Tattoos (Minimum Studio Charge)",
+          "url": "https://www.angeltattooz.co.uk/styles/fine-line/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Small & Fine-Line Custom Tattoos",
+            "description": "Precision fine-line, minimalist, lettering, and small custom tattoos subject to studio minimum charge."
+          },
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "priceCurrency": "GBP",
+            "minPrice": 60,
+            "maxPrice": 80,
+            "description": "Minimum studio charge (£60–£80) depending on style and detail."
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Custom Tattoo Sessions — Hourly Rate",
+          "url": "https://www.angeltattooz.co.uk/services/custom-tattoo-design/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Custom Tattoo Design & Hourly Sessions",
+            "description": "Bespoke custom tattoo design, black & grey, colour, and fine-line sessions billed hourly."
+          },
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "GBP",
+            "minPrice": 80,
+            "maxPrice": 130,
+            "unitCode": "HUR",
+            "unitText": "hour",
+            "description": "Hourly tattoo rate (£80–£130/hr) depending on style and detail."
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Full-Day Custom Tattoo Session",
+          "url": "https://www.angeltattooz.co.uk/styles/black-and-grey-realism/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Black & Grey Realism, Sleeves & Full-Day Sessions",
+            "description": "High-contrast black & grey realism, portraiture, sleeves, and large-scale custom pieces."
+          },
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "priceCurrency": "GBP",
+            "minPrice": 450,
+            "maxPrice": 750,
+            "unitCode": "DAY",
+            "unitText": "day",
+            "description": "Full-day session rate (£450–£750/day) depending on style and detail."
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Custom Tattoo Cover-Ups & Reworks",
+          "url": "https://www.angeltattooz.co.uk/services/cover-up-tattoos/",
           "itemOffered": {
             "@type": "Service",
             "name": "Custom Tattoo Cover-Ups & Reworks",
-            "description": "Advanced dermal pigment analysis and blast-over transformation for existing tattoos."
+            "description": "Advanced dermal pigment analysis and blast-over transformation for existing tattoos, quoted by consultation."
           },
           "priceSpecification": {
-            "@type": "PriceSpecification",
+            "@type": "UnitPriceSpecification",
             "priceCurrency": "GBP",
-            "price": "££-£££"
+            "minPrice": 80,
+            "maxPrice": 130,
+            "unitCode": "HUR",
+            "unitText": "hour",
+            "description": "Cover-up sessions follow confirmed hourly (£80–£130/hr) or full-day (£450–£750/day) studio rates depending on size and ink density."
           }
         },
         {
           "@type": "Offer",
+          "name": "Tattoo Appointment Booking Deposit",
+          "url": "https://www.angeltattooz.co.uk/bookings/",
           "itemOffered": {
             "@type": "Service",
-            "name": "First-Time Tattoo Consultation & Guide",
-            "description": "Low-anxiety, private consultation sanctuary tailored for first-time clients."
+            "name": "Tattoo Appointment Deposit",
+            "description": "Appointment booking deposit deducted from the final tattoo cost."
           },
           "priceSpecification": {
             "@type": "PriceSpecification",
             "priceCurrency": "GBP",
-            "price": "££"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Black & Grey Realism Tattoos",
-            "description": "High-contrast, smooth-gradient realism and fine-needle detailed portraiture."
-          },
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "priceCurrency": "GBP",
-            "price": "££-£££"
+            "price": 50,
+            "description": "£50 deposit required to secure your appointment, deducted from the final cost."
           }
         }
       ]
@@ -469,19 +612,97 @@ export function generateVideoObjectSchema(
   }
 }
 
+const SITE_ORIGIN = "https://www.angeltattooz.co.uk"
+
+function inferImageMime(src: string): string {
+  const lower = src.toLowerCase()
+  if (lower.endsWith(".webp")) return "image/webp"
+  if (lower.endsWith(".png")) return "image/png"
+  if (lower.endsWith(".svg")) return "image/svg+xml"
+  if (lower.endsWith(".avif")) return "image/avif"
+  return "image/jpeg"
+}
+
+/**
+ * Generates Schema.org ImageGallery JSON-LD containing verified ImageObject entries.
+ * Only emits real studio assets under /images/ (or verified https URLs); skips placeholder paths.
+ */
+export function generateImageGallerySchema(input: {
+  pageUrl: string
+  name: string
+  description: string
+  images: ImageObjectInput[]
+}): ImageGallerySchema | null {
+  const seen = new Set<string>()
+  const validImages: ImageObjectSchema[] = []
+
+  for (const img of input.images) {
+    const rawSrc = img.src?.trim()
+    if (!rawSrc || rawSrc.startsWith("/.jpg")) continue
+    const absoluteUrl = rawSrc.startsWith("https://")
+      ? rawSrc
+      : rawSrc.startsWith("/images/")
+        ? `${SITE_ORIGIN}${rawSrc}`
+        : null
+    if (!absoluteUrl || seen.has(absoluteUrl)) continue
+    seen.add(absoluteUrl)
+
+    const alt = img.alt?.trim()
+    if (!alt) continue
+    const idx = validImages.length + 1
+    const basePageUrl = input.pageUrl.replace(/\/$/, "")
+
+    validImages.push({
+      "@type": "ImageObject",
+      "@id": `${basePageUrl}/#image-${idx}`,
+      url: absoluteUrl,
+      contentUrl: absoluteUrl,
+      name: img.name?.trim() || alt,
+      caption: alt,
+      description: img.category ? `${alt} (${img.category} placement — Angel Tattooz Cockfosters, North London)` : alt,
+      encodingFormat: inferImageMime(absoluteUrl),
+      creator: {
+        "@type": "TattooParlor",
+        "@id": `${SITE_ORIGIN}/#tattooparlor`,
+        name: businessConfig.name,
+      },
+      copyrightHolder: {
+        "@type": "TattooParlor",
+        "@id": `${SITE_ORIGIN}/#tattooparlor`,
+        name: businessConfig.name,
+      },
+      acquireLicensePage: `${SITE_ORIGIN}/contact-us/`,
+    })
+  }
+
+  if (validImages.length === 0) return null
+
+  const normalizedUrl = `${input.pageUrl.replace(/\/$/, "")}/`
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    "@id": `${normalizedUrl}#imagegallery`,
+    url: normalizedUrl,
+    name: input.name,
+    description: input.description,
+    inLanguage: "en-GB",
+    about: {
+      "@id": `${SITE_ORIGIN}/#tattooparlor`,
+    },
+    associatedMedia: validImages,
+  }
+}
+
 export function generateWebSiteSchema(): WebSite {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_ORIGIN}/#website`,
     name: BUSINESS_CONFIG.businessName,
-    url: "https://www.angeltattooz.co.uk",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: "https://www.angeltattooz.co.uk/search?q={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
+    url: `${SITE_ORIGIN}/`,
+    inLanguage: "en-GB",
+    publisher: {
+      "@id": `${SITE_ORIGIN}/#tattooparlor`,
     },
   }
 }

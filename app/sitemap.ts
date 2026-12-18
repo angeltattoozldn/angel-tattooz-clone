@@ -107,7 +107,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/tattoo-artists-welwyn-garden-city',
     '/tattoo-studio-potters-bar-hatfield',
     '/best-first-tattoo-studio-london-southgate',
-    '/best-tattoo-cover-up-studio-london',
   ].map(route => ({
     url: `https://www.angeltattooz.co.uk${route}/`,
     lastModified: new Date(),

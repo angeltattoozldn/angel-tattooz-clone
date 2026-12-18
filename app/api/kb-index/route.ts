@@ -89,10 +89,10 @@ export async function GET() {
     styles: [
       { slug: "realism", name: "Realism Tattoos" },
       { slug: "fine-line", name: "Fine Line Tattoos" },
-      { slug: "black-grey", name: "Black & Grey Tattoos" },
+      { slug: "black-and-grey-realism", name: "Black & Grey Realism Tattoos" },
       { slug: "traditional", name: "Traditional Tattoos" },
-      { slug: "cover-ups", name: "Cover-Up Tattoos" },
-      { slug: "first-tattoo", name: "First Tattoo" },
+      { slug: "japanese", name: "Japanese Tattoos" },
+      { slug: "micro-realism", name: "Micro-Realism Tattoos" },
     ],
     serviceAreas: SERVICE_AREAS.map((area) => ({
       slug: area.slug,

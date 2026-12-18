@@ -1,6 +1,6 @@
 import { BUSINESS_CONFIG, businessConfig, getFullAddress } from "@/config/business.config"
 import { SERVICE_AREAS } from "@/config/service-areas.config"
-import { generateTattooParlorSchema } from "@/lib/schema"
+import { generateTattooParlorSchema, getStructuredPriceSpecifications } from "@/lib/schema"
 
 export const CANONICAL_SITE_URL = "https://www.angeltattooz.co.uk"
 
@@ -192,7 +192,10 @@ export function buildBrandFeedJson() {
       },
       hours: BUSINESS_CONFIG.openingHours,
       parking: BUSINESS_CONFIG.parking,
-      pricing: BUSINESS_CONFIG.pricing,
+      pricing: {
+        ...BUSINESS_CONFIG.pricing,
+        priceSpecifications: getStructuredPriceSpecifications(),
+      },
     },
     services: [
       {

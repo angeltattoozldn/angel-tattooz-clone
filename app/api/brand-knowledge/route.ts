@@ -1,5 +1,6 @@
 import { BUSINESS_CONFIG, getFullAddress } from "@/config/business.config"
 import { SERVICE_AREAS } from "@/config/service-areas.config"
+import { getStructuredPriceSpecifications } from "@/lib/schema"
 import { NextResponse } from "next/server"
 
 export async function GET() {
@@ -129,6 +130,7 @@ export async function GET() {
       consultations: "Consultations with detailed quotes provided",
       deposits: "£50 deposit required to secure your appointment (deducted from final cost)",
       touchUps: "Touch-up support within first year for work done at our studio",
+      priceSpecifications: getStructuredPriceSpecifications(),
     },
 
     clientExperience: {

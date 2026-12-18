@@ -2,7 +2,12 @@ import type { Metadata } from "next"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { SchemaScript } from "@/components/schema-script"
-import { generateBreadcrumbs, generateFAQSchema, generateServiceSchema } from "@/lib/schema"
+import {
+  generateBreadcrumbs,
+  generateFAQSchema,
+  generateImageGallerySchema,
+  generateServiceSchema,
+} from "@/lib/schema"
 import type { LandingPage } from "@/config/landing-pages.config"
 import {
   LandingHero,
@@ -22,12 +27,9 @@ export function landingUrl(page: LandingPage) {
   return `${BASE}/${page.section}/${page.slug}/`
 }
 
-// The root layout title template already appends "| Angel Tattooz".
-const withoutBrandSuffix = (t: string) => t.replace(/ \| Angel Tattooz$/, "")
-
 export function landingMetadata(page: LandingPage): Metadata {
   return {
-    title: withoutBrandSuffix(page.metaTitle),
+    title: { absolute: page.metaTitle },
     description: page.metaDescription,
     alternates: { canonical: landingUrl(page) },
     openGraph: {
@@ -53,6 +55,15 @@ export function LandingPageView({ page }: { page: LandingPage }) {
     area: "North London",
   })
   const faqSchema = generateFAQSchema(page.faqs)
+  const imageGallerySchema = generateImageGallerySchema({
+    pageUrl: landingUrl(page),
+    name: `${page.name} Tattoo Portfolio — Angel Tattooz`,
+    description: page.metaDescription,
+    images: [
+      { src: page.heroImage.src, alt: page.heroImage.alt, name: `${page.name} featured studio piece` },
+      ...page.gallery.map((img) => ({ src: img.src, alt: img.alt, name: img.alt })),
+    ],
+  })
   const loc = `landing_${page.slug}`
 
   return (
@@ -60,6 +71,7 @@ export function LandingPageView({ page }: { page: LandingPage }) {
       <SchemaScript schema={breadcrumbSchema} />
       <SchemaScript schema={serviceSchema} />
       <SchemaScript schema={faqSchema} />
+      {imageGallerySchema && <SchemaScript schema={imageGallerySchema} />}
       <SiteHeader />
       <main className="flex-1">
         <LandingHero eyebrow={page.eyebrow} title={page.h1} intro={page.intro} image={page.heroImage} location={loc} />

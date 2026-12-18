@@ -32,6 +32,27 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Cover-up URL consolidation (301 to canonical /services/cover-up-tattoos/)
+      {
+        source: '/best-tattoo-cover-up-studio-london/',
+        destination: '/services/cover-up-tattoos/',
+        statusCode: 301,
+      },
+      {
+        source: '/best-tattoo-cover-up-studio-london',
+        destination: '/services/cover-up-tattoos/',
+        statusCode: 301,
+      },
+      {
+        source: '/styles/cover-ups/',
+        destination: '/services/cover-up-tattoos/',
+        statusCode: 301,
+      },
+      {
+        source: '/styles/cover-ups',
+        destination: '/services/cover-up-tattoos/',
+        statusCode: 301,
+      },
       // Canonical mapping from legacy /areas-we-serve/* to /areas/*
       {
         source: '/areas-we-serve/:slug/',
