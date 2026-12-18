@@ -18,14 +18,14 @@ export async function GET() {
             id: "how-much-cost",
             question: "How much does a tattoo cost?",
             answer:
-              "Pricing depends on size, complexity, and time required. Small simple tattoos typically start around £80-150. Larger custom pieces are priced at £100-150 per hour. We provide detailed quotes during your free consultation.",
+              "Minimum charge is £60–£80, hourly rate is £80–£130, and full-day sessions are £450–£750 depending on style and detail. A £50 deposit is required to secure your appointment.",
             keywords: ["price", "cost", "expensive", "cheap"],
           },
           {
             id: "how-long",
             question: "How long does a tattoo take?",
             answer:
-              "Small simple designs can take 1-2 hours. Medium pieces typically take 3-5 hours. Large detailed work may require multiple sessions. We'll provide a time estimate during your consultation.",
+              "It depends on the size, detail and placement of the design. Larger or more detailed pieces may need more than one session. Tell us your idea and we will talk you through what to expect.",
             keywords: ["duration", "time", "session"],
           },
         ],
@@ -37,14 +37,14 @@ export async function GET() {
             id: "how-to-book",
             question: "How do I book an appointment?",
             answer:
-              `Contact us via phone (${BUSINESS_CONFIG.contact.phoneDisplay}), WhatsApp, or our online booking form. We'll schedule a free consultation to discuss your design and book your tattoo session.`,
+              `Contact us via phone (${BUSINESS_CONFIG.contact.phoneDisplay}), WhatsApp, or our online booking form. Tell us about your design, size and placement and we will help you book your tattoo session.`,
             keywords: ["appointment", "booking", "schedule"],
           },
           {
             id: "deposit-required",
             question: "Do I need to pay a deposit?",
             answer:
-              "Yes, a non-refundable deposit is required to secure your appointment. The deposit is deducted from your final tattoo cost. This ensures commitment from both parties.",
+              "Yes, a £50 deposit is required to secure your appointment. Ask us how the deposit is applied when you book.",
             keywords: ["deposit", "payment", "upfront"],
           },
         ],
@@ -63,7 +63,7 @@ export async function GET() {
             id: "aftercare-instructions",
             question: "What aftercare do I need?",
             answer:
-              "Keep it clean and moisturized, avoid sun exposure, don't scratch or pick, avoid swimming for 2-3 weeks. We provide comprehensive aftercare instructions and product recommendations.",
+              "In general, keep the tattoo clean, avoid picking or scratching it, and keep it out of strong sun while it heals. Read our aftercare guide at angeltattooz.co.uk/aftercare/ for full guidance.",
             keywords: ["care", "maintenance", "healing"],
           },
         ],
@@ -82,7 +82,7 @@ export async function GET() {
             id: "cover-up-possible",
             question: "Can you cover up my old tattoo?",
             answer:
-              "Yes, we specialize in cover-ups. During consultation, we'll assess your existing tattoo and create a design that effectively covers it while creating beautiful new artwork.",
+              "Often, but it depends on the size, darkness and placement of the existing tattoo. Send us a photo or come in and we will talk through realistic options.",
             keywords: ["cover-up", "hide", "old tattoo"],
           },
         ],

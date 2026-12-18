@@ -187,7 +187,7 @@ export function getStructuredPriceSpecifications(): StructuredPriceSpecification
       name: "Appointment Booking Deposit",
       priceCurrency: "GBP",
       price: 50,
-      description: "£50 deposit required to secure your tattoo appointment, deducted from the final tattoo cost.",
+      description: "£50 deposit required to secure your tattoo appointment.",
     },
   ]
 }
@@ -438,13 +438,13 @@ export function generateTattooParlorSchema() {
           "itemOffered": {
             "@type": "Service",
             "name": "Tattoo Appointment Deposit",
-            "description": "Appointment booking deposit deducted from the final tattoo cost."
+            "description": "Appointment booking deposit."
           },
           "priceSpecification": {
             "@type": "PriceSpecification",
             "priceCurrency": "GBP",
             "price": 50,
-            "description": "£50 deposit required to secure your appointment, deducted from the final cost."
+            "description": "£50 deposit required to secure your appointment."
           }
         }
       ]

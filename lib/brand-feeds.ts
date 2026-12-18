@@ -19,7 +19,7 @@ export function getCanonicalFaqItems(): CanonicalFaqItem[] {
       category: "General",
       question: "Does getting a tattoo hurt?",
       answer:
-        "Pain levels vary by individual and placement. Most describe it as scratching or burning sensation. Areas with more flesh (like upper arms or thighs) are generally less painful than bony areas (like ribs or ankles). Our experienced artists work to make you as comfortable as possible.",
+        "Pain levels vary by individual and placement. Most describe it as scratching or burning sensation. Areas with more flesh (like upper arms or thighs) are generally less painful than bony areas (like ribs or ankles). Tell us about any concerns and we will talk you through what to expect.",
       keywords: ["pain", "hurt", "uncomfortable"],
     },
     {
@@ -43,14 +43,14 @@ export function getCanonicalFaqItems(): CanonicalFaqItem[] {
       category: "General",
       question: "How long does a tattoo take?",
       answer:
-        "Small simple designs can take 1-2 hours. Medium pieces typically take 3-5 hours. Large detailed work may require multiple sessions. We'll provide a time estimate during your consultation.",
+        "It depends on the size, detail and placement of the design. Larger or more detailed pieces may need more than one session. Tell us your idea and we will talk you through what to expect.",
       keywords: ["duration", "time", "session"],
     },
     {
       id: "how-to-book",
       category: "Booking",
       question: "How do I book an appointment?",
-      answer: `Contact us via phone (${BUSINESS_CONFIG.contact.phoneDisplay}), WhatsApp, or our online booking form. We'll schedule a free consultation to discuss your design and book your tattoo session.`,
+      answer: `Contact us via phone (${BUSINESS_CONFIG.contact.phoneDisplay}), WhatsApp, or our online booking form. Tell us about your design, size and placement and we will help you book your tattoo session.`,
       keywords: ["appointment", "booking", "schedule"],
     },
     {
@@ -58,7 +58,7 @@ export function getCanonicalFaqItems(): CanonicalFaqItem[] {
       category: "Booking",
       question: "Do I need to pay a deposit?",
       answer:
-        "Yes, a £50 deposit is required to secure your appointment. The deposit is deducted from your final tattoo cost.",
+        "Yes, a £50 deposit is required to secure your appointment. Ask us how the deposit is applied when you book.",
       keywords: ["deposit", "payment", "upfront"],
     },
     {
@@ -74,7 +74,7 @@ export function getCanonicalFaqItems(): CanonicalFaqItem[] {
       category: "Aftercare",
       question: "What aftercare do I need?",
       answer:
-        "Keep it clean and moisturized, avoid sun exposure, don't scratch or pick, avoid swimming for 2-3 weeks. We provide comprehensive aftercare instructions and product recommendations.",
+        "In general, keep the tattoo clean, avoid picking or scratching it, and keep it out of strong sun while it heals. Read our aftercare guide at angeltattooz.co.uk/aftercare/ for full guidance.",
       keywords: ["care", "maintenance", "healing"],
     },
     {
@@ -90,7 +90,7 @@ export function getCanonicalFaqItems(): CanonicalFaqItem[] {
       category: "Design",
       question: "Can you cover up my old tattoo?",
       answer:
-        "Yes, we specialize in cover-ups. During consultation, we'll assess your existing tattoo and create a design that effectively covers it while creating beautiful new artwork.",
+        "Often, but it depends on the size, darkness and placement of the existing tattoo. Send us a photo or come in and we will talk through realistic options.",
       keywords: ["cover-up", "hide", "old tattoo"],
     },
   ]

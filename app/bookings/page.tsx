@@ -282,7 +282,7 @@ export default function BookPage() {
                     <li><strong className="text-white">Booking deposit:</strong> {BUSINESS_CONFIG.pricing.deposit} to secure your appointment</li>
                   </ul>
                   <p className="text-xs text-zinc-400">
-                    Final quotes depend on style, size and detail. Your £50 deposit is deducted from the final cost.
+                    Final quotes depend on style, size and detail. A £50 deposit secures your appointment.
                   </p>
                 </CardContent>
               </Card>
