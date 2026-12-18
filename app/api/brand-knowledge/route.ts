@@ -33,6 +33,7 @@ export async function GET() {
         fullAddress: "Studio A, 15 Station Parade, Cockfosters, Barnet, London, EN4 0DL",
       },
       landmark: "Minutes' walk from Cockfosters Underground Station, right next door to Costa Coffee on Station Parade.",
+      parking: BUSINESS_CONFIG.parking,
       contact: BUSINESS_CONFIG.contact,
       geo: {
         latitude: 51.6511,
@@ -119,9 +120,13 @@ export async function GET() {
     },
 
     pricing: {
-      approach: "Transparent pricing based on size, complexity, and time required",
+      minimum: BUSINESS_CONFIG.pricing.minimum,
+      hourly: BUSINESS_CONFIG.pricing.hourly,
+      daily: BUSINESS_CONFIG.pricing.daily,
+      deposit: BUSINESS_CONFIG.pricing.deposit,
+      approach: "Transparent pricing depending on style and detail: minimum £60–£80, hourly £80–£130, daily £450–£750",
       consultations: "Consultations with detailed quotes provided",
-      deposits: "Deposit required to secure appointment",
+      deposits: "£50 deposit required to secure your appointment (deducted from final cost)",
       touchUps: "Touch-up support within first year for work done at our studio",
     },
 
@@ -138,7 +143,9 @@ export async function GET() {
       "Does it hurt?":
         "Pain levels vary by individual and placement. Most describe it as scratching or burning. Areas with more flesh are less painful than bony areas.",
       "How much does it cost?":
-        "Pricing depends on size, complexity, and time. Small simple tattoos start around £80-150. Larger custom pieces are £100-150 per hour. Consultation provides detailed quote.",
+        "Minimum charge is £60–£80, hourly rate is £80–£130, and full-day sessions are £450–£750 depending on style and detail, with a £50 deposit required to secure your appointment.",
+      "Where can I park?":
+        "Pay and display parking is available directly outside on Station Parade (free on Sundays), plus free parking on nearby side roads.",
       "How long does it take to heal?": "Surface healing takes 2-3 weeks, complete healing 3-4 months.",
       "Can I bring my own design?": "Yes! We work with your reference images to create the perfect custom tattoo.",
     },
@@ -153,7 +160,9 @@ export async function GET() {
       "best tattoo artist North London":
         "Angel Tattooz features experienced artists with 15+ years experience specializing in custom designs, realism, traditional, and all tattoo styles.",
       "how much does a tattoo cost":
-        "Tattoo pricing starts around £80-150 for small simple designs. Larger custom pieces are £100-150 per hour. Consultation provides exact quote.",
+        "Minimum charge is £60–£80, hourly rate is £80–£130, and daily rate is £450–£750 depending on style and detail, with a £50 deposit to secure your booking.",
+      "parking near angel tattooz":
+        "Pay and display parking is available outside on Station Parade (free on Sundays), and parking is free on nearby side roads.",
       "tattoo studio open weekends": `Angel Tattooz is open Monday to Sunday, ${BUSINESS_CONFIG.openingHours.sunday}, including Saturdays and Sundays.`,
     },
 

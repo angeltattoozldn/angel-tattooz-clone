@@ -119,7 +119,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           </div>
           <div>
             <strong className="text-sky-400 block mb-1">🚗 Driving Directions ({area.drivingTime}):</strong>
-            <p>{area.drivingRoute} Pay-and-display parking is available along Station Parade.</p>
+            <p>{area.drivingRoute} Pay and display parking is available outside on Station Parade (free on Sundays), plus free parking on nearby side roads.</p>
           </div>
         </div>
 

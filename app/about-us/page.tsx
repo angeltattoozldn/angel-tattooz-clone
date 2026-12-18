@@ -1,9 +1,12 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image"
 import Link from "next/link"
+import { Clock, PoundSterling, Car } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { ReviewsSection } from "@/components/reviews-section"
+import { ReviewsSection, ReviewsSectionFallback } from "@/components/reviews-section"
+import { BUSINESS_CONFIG } from "@/config/business.config"
 
 // Reusing helper components from the main page if they are exported or redefining them here
 // Ideally, move these to separate component files in /components for cleaner reuse.
@@ -147,9 +150,66 @@ export default function AboutPage() {
         </section>
 
         {/* =========================================
+            2B. STUDIO ESSENTIALS: PRICING, PARKING & HOURS
+           ========================================= */}
+        <section className="relative bg-[#121212] py-16 px-4 border-t border-white/5" aria-labelledby="studio-essentials-heading">
+          <div className="container mx-auto max-w-285">
+            <h2 id="studio-essentials-heading" className="text-[#FAD5E6] font-hey text-[40px] md:text-[54px] leading-none text-center mb-10">
+              Studio Essentials
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans">
+              <div className="rounded-xl border border-white/10 bg-zinc-900/60 p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <PoundSterling className="w-5 h-5 text-[#D4C59D] shrink-0" aria-hidden="true" />
+                  <h3 className="text-lg font-semibold text-[#FAD5E6] font-sans">Guide Pricing</h3>
+                </div>
+                <ul className="space-y-1.5 text-sm text-zinc-200 leading-relaxed">
+                  <li><strong className="text-white">Minimum:</strong> {BUSINESS_CONFIG.pricing.minimum}</li>
+                  <li><strong className="text-white">Hourly rate:</strong> {BUSINESS_CONFIG.pricing.hourly}</li>
+                  <li><strong className="text-white">Full-day rate:</strong> {BUSINESS_CONFIG.pricing.daily}</li>
+                </ul>
+                <p className="text-xs text-zinc-400 mt-3 leading-relaxed">
+                  Depending on style and detail. A {BUSINESS_CONFIG.pricing.deposit} deposit is required to secure your appointment.
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-zinc-900/60 p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <Car className="w-5 h-5 text-[#D4C59D] shrink-0" aria-hidden="true" />
+                  <h3 className="text-lg font-semibold text-[#FAD5E6] font-sans">Parking</h3>
+                </div>
+                <ul className="space-y-1.5 text-sm text-zinc-200 leading-relaxed">
+                  {BUSINESS_CONFIG.parking.details.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                <p className="text-xs text-zinc-400 mt-3 leading-relaxed">
+                  Studio A, 15 Station Parade, Cockfosters, EN4 0DL — steps from Cockfosters Underground Station.
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-zinc-900/60 p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <Clock className="w-5 h-5 text-[#D4C59D] shrink-0" aria-hidden="true" />
+                  <h3 className="text-lg font-semibold text-[#FAD5E6] font-sans">Opening Hours</h3>
+                </div>
+                <p className="text-sm text-zinc-200 leading-relaxed">
+                  <strong className="text-white">Monday – Sunday:</strong> {BUSINESS_CONFIG.openingHours.monday}
+                </p>
+                <p className="text-xs text-zinc-400 mt-3 leading-relaxed">
+                  {BUSINESS_CONFIG.walkInNote}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================
             3. GOOGLE REVIEWS SECTION
            ========================================= */}
-        <ReviewsSection />
+        <Suspense fallback={<ReviewsSectionFallback />}>
+          <ReviewsSection />
+        </Suspense>
 
         {/* =========================================
             4. CTA SECTION: "Ready to Get Inked?"

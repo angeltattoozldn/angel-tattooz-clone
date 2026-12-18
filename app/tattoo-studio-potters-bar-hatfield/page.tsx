@@ -11,7 +11,7 @@ import { MapPin, Navigation, Sparkles } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Tattoo Studio Near Potters Bar & Hatfield",
-  description: "Looking for an elite tattoo studio near Potters Bar and Hatfield? Angel Tattooz is conveniently located in Cockfosters on the EN4 border, with direct road access and bus links. Parking nearby; check signs, restrictions apply.",
+  description: "Looking for an elite tattoo studio near Potters Bar and Hatfield? Angel Tattooz is conveniently located in Cockfosters on the EN4 border, with direct road access, bus links, pay-and-display parking outside (free on Sundays) and free side-road parking.",
   alternates: {
     canonical: "https://www.angeltattooz.co.uk/tattoo-studio-potters-bar-hatfield/",
   },
@@ -31,7 +31,7 @@ export default function TattooStudioPottersBarHatfieldPage() {
     },
     {
       question: "Is there parking for clients driving from Hertfordshire?",
-      answer: "There is parking nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.",
+      answer: "Yes. Pay and display parking is available directly outside on Station Parade (free on Sundays), and parking is free on nearby side roads.",
     },
     {
       question: "What tattoo styles do you specialize in?",
@@ -58,7 +58,7 @@ export default function TattooStudioPottersBarHatfieldPage() {
               Premier Tattoo Studio Serving Potters Bar & Hatfield
             </h1>
             <p className="text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed mb-8 font-sans">
-              Experience London-caliber tattoo artistry without the central London congestion. Located in Cockfosters right on the Hertfordshire border with direct road access. Parking nearby; check signs, restrictions apply.
+              Experience London-caliber tattoo artistry without the central London congestion. Located in Cockfosters right on the Hertfordshire border with direct road access, pay-and-display parking outside (free on Sundays) and free parking on nearby side roads.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-[#D4C59D] hover:bg-white text-zinc-950 font-semibold px-8 py-6 text-base">
@@ -89,14 +89,14 @@ export default function TattooStudioPottersBarHatfieldPage() {
                 <MapPin className="w-10 h-10 text-[#D4C59D] mb-4" />
                 <h3 className="text-xl font-bold text-white mb-2">Parking Nearby</h3>
                 <p className="text-zinc-300 text-sm leading-relaxed">
-                  Parking is available nearby, but please check the signs as restrictions apply on Station Parade and surrounding streets.
+                  Pay and display parking is available directly outside on Station Parade (free on Sundays), with free parking on nearby side roads.
                 </p>
               </div>
               <div className="p-8 rounded-xl bg-zinc-900/60 border border-white/10">
                 <Sparkles className="w-10 h-10 text-[#D4C59D] mb-4" />
                 <h3 className="text-xl font-bold text-white mb-2">Master Craftsmanship</h3>
                 <p className="text-zinc-300 text-sm leading-relaxed">
-                  Access 15+ years of tattoo mastery with {businessConfig.reviews.reviewCount}+ 5-star Google reviews right on your local North London doorstep.
+                  Access 15+ years of tattoo mastery backed by {businessConfig.reviews.reviewCount} Google reviews right on your local North London doorstep.
                 </p>
               </div>
             </div>

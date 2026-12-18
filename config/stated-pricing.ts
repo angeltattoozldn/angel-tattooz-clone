@@ -1,20 +1,19 @@
 /**
- * Pricing that is ALREADY stated publicly on the live site (source: /faq/ page).
- * Landing pages may only quote figures from this file. Do not add new prices here
- * until the studio has confirmed them.
- *
- * Any price the studio still needs to confirm lives in the per-page
- * `pricing.studioToConfirm` field in config/landing-pages.config.ts
- * (internal note, never rendered publicly).
+ * Confirmed Angel Tattooz pricing (studio-confirmed).
+ * Used across landing pages, FAQs, booking guidance, and feeds as the single
+ * source of truth for public pricing copy.
  */
 export const STATED_PRICING = {
-  source: "/faq/",
-  blackAndWhite: "Black & White Tattoos: £120 (currently on special offer for £100 for a 1-hour session)",
-  colour: "Colour Tattoos: £150 (currently on special offer for £130 for a 1-hour session)",
-  deposit: "A £50 deposit is required to book in for a tattoo and for the 1-hour appointment if you do not have a design.",
+  source: "studio-confirmed",
+  minimum: "Minimum charge: £60–£80 (depending on style and detail)",
+  hourly: "Hourly rate: £80–£130 per hour (depending on style and detail)",
+  daily: "Full-day rate: £450–£750 per day (depending on style and detail)",
+  blackAndWhite: "Hourly rate: £80–£130 per hour; full-day sessions £450–£750 depending on style and detail (minimum £60–£80)",
+  colour: "Hourly rate: £80–£130 per hour; full-day sessions £450–£750 depending on style and detail (minimum £60–£80)",
+  deposit: "A £50 deposit is required to secure your tattoo appointment (deducted from the final tattoo cost).",
   customDesign:
-    "You can request a quotation for custom & complex tattoos. There is a £50 fee for the custom design, which goes towards the price of the tattoo when you get it done.",
-  consultation: "If you need help choosing a design, you can schedule a 1-hour consultation for £50.",
+    "Custom and complex tattoos are quoted individually based on style, size and detail (minimum £60–£80, hourly £80–£130, daily £450–£750).",
+  consultation: "Tell us about your design, size and placement to receive an estimate before booking.",
 } as const
 
 export type PricingMode = "black-and-white" | "colour" | "either" | "quote"

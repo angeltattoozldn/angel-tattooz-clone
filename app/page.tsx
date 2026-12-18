@@ -1,21 +1,14 @@
+import { Suspense } from "react"
 import type { Metadata } from "next";
 /* eslint-disable tailwindcss/no-contradicting-classname */
 import Image from "next/image"
 import Link from "next/link"
-import dynamic from "next/dynamic"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { ReviewsSection, ReviewsSectionFallback } from "@/components/reviews-section"
 import { generateSpeakableWebPageSchema, generateWebSiteSchema } from "@/lib/schema"
 import { BackgroundVideo } from "@/components/background-video"
 import { NewsletterForm } from "@/components/newsletter-form"
-
-const ReviewsSection = dynamic(
-  () => import("@/components/reviews-section").then((mod) => mod.ReviewsSection),
-  {
-    ssr: true,
-    loading: () => <div className="h-64 animate-pulse bg-slate-900/20 rounded-lg max-w-285 mx-auto my-12" />,
-  }
-)
 
 
 export const metadata: Metadata = {
@@ -462,7 +455,9 @@ export default function Home() {
         {/* =========================================
             10. GOOGLE REVIEWS & TESTIMONIALS SECTION
            ========================================= */}
-        <ReviewsSection />
+        <Suspense fallback={<ReviewsSectionFallback />}>
+          <ReviewsSection />
+        </Suspense>
 
         {/* =========================================
             11. LATEST BLOG POSTS SECTION

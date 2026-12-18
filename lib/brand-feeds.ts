@@ -27,8 +27,16 @@ export function getCanonicalFaqItems(): CanonicalFaqItem[] {
       category: "General",
       question: "How much does a tattoo cost?",
       answer:
-        "Pricing depends on size, complexity, and time required. Small simple tattoos typically start around £80-150. Larger custom pieces are priced at £100-150 per hour. We provide detailed quotes during your free consultation.",
-      keywords: ["price", "cost", "expensive", "cheap"],
+        "Minimum charge is £60–£80, hourly rate is £80–£130, and full-day sessions are £450–£750 depending on style and detail. A £50 deposit is required to secure your appointment.",
+      keywords: ["price", "cost", "expensive", "cheap", "hourly", "daily", "minimum"],
+    },
+    {
+      id: "parking-near-studio",
+      category: "Location",
+      question: "Where can I park near Angel Tattooz?",
+      answer:
+        "Pay and display parking is available directly outside on Station Parade, parking is free on nearby side roads, and parking outside on Station Parade is free on Sundays.",
+      keywords: ["parking", "car", "drive", "sunday", "station parade"],
     },
     {
       id: "how-long",
@@ -50,7 +58,7 @@ export function getCanonicalFaqItems(): CanonicalFaqItem[] {
       category: "Booking",
       question: "Do I need to pay a deposit?",
       answer:
-        "Yes, a non-refundable deposit is required to secure your appointment. The deposit is deducted from your final tattoo cost. This ensures commitment from both parties.",
+        "Yes, a £50 deposit is required to secure your appointment. The deposit is deducted from your final tattoo cost.",
       keywords: ["deposit", "payment", "upfront"],
     },
     {
@@ -182,6 +190,8 @@ export function buildBrandFeedJson() {
         email: BUSINESS_CONFIG.contact.email,
       },
       hours: BUSINESS_CONFIG.openingHours,
+      parking: BUSINESS_CONFIG.parking,
+      pricing: BUSINESS_CONFIG.pricing,
     },
     services: [
       {
@@ -589,7 +599,6 @@ export function buildOpenApiSpec() {
             address: { type: "object" },
             geo: { type: "object" },
             openingHoursSpecification: { type: "array", items: { type: "object" } },
-            aggregateRating: { type: "object" },
             areaServed: { type: "array", items: { type: "object" } },
             hasOfferCatalog: { type: "object" },
             sameAs: { type: "array", items: { type: "string", format: "uri" } },

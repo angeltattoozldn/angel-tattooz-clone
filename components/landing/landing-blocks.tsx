@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { MapPin, Phone, Clock, MessageCircle } from "lucide-react"
+import { MapPin, Phone, Clock, MessageCircle, Car } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { TrackedContactLink } from "@/components/tracked-contact-link"
 import { businessConfig, getFullAddress } from "@/config/business.config"
@@ -150,9 +150,11 @@ export function ImageSlots({ heading, images }: { heading: string; images: Landi
 }
 
 export function PricingGuide({ mode, note, heading = "Pricing guidance" }: { mode: PricingMode; note: string; heading?: string }) {
-  const lines: string[] = []
-  if (mode === "black-and-white" || mode === "either") lines.push(STATED_PRICING.blackAndWhite)
-  if (mode === "colour" || mode === "either") lines.push(STATED_PRICING.colour)
+  const lines: string[] = [
+    STATED_PRICING.minimum,
+    STATED_PRICING.hourly,
+    STATED_PRICING.daily,
+  ]
   if (mode === "quote") lines.push(STATED_PRICING.customDesign)
   lines.push(STATED_PRICING.deposit)
   return (
@@ -246,6 +248,10 @@ export function StudioInfoCard({ heading = "Visit the studio" }: { heading?: str
           <li className="flex gap-3">
             <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#D4C59D]" aria-hidden="true" />
             <span>{businessConfig.hours.display}</span>
+          </li>
+          <li className="flex gap-3">
+            <Car className="mt-0.5 h-5 w-5 shrink-0 text-[#D4C59D]" aria-hidden="true" />
+            <span>{businessConfig.parking.summary}</span>
           </li>
         </ul>
         <p className="mt-4 text-sm leading-relaxed text-white/70">{businessConfig.walkInNote}</p>

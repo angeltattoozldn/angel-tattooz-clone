@@ -29,11 +29,6 @@ export interface Organization {
     closes: string
   }>
   priceRange?: string
-  aggregateRating?: {
-    "@type": string
-    ratingValue: number
-    reviewCount: number
-  }
 }
 
 export interface TattooParlor extends Organization {
@@ -103,25 +98,6 @@ export interface WebSite {
     }
     "query-input": string
   }
-}
-
-export interface Review {
-  "@context": string
-  "@type": string
-  itemReviewed: {
-    "@type": string
-    name: string
-  }
-  author: {
-    "@type": string
-    name: string
-  }
-  reviewRating: {
-    "@type": string
-    ratingValue: number
-    bestRating: number
-  }
-  reviewBody: string
 }
 
 export interface HowTo {
@@ -251,13 +227,6 @@ export function generateTattooParlorSchema() {
         "closes": "18:30"
       }
     ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": String(businessConfig.reviews.googleRating),
-      "reviewCount": String(businessConfig.reviews.reviewCount),
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "potentialAction": {
       "@type": "ReserveAction",
       "target": {
@@ -513,31 +482,6 @@ export function generateWebSiteSchema(): WebSite {
       },
       "query-input": "required name=search_term_string",
     },
-  }
-}
-
-export function generateReviewSchema(review: {
-  author: string
-  rating: number
-  text: string
-}): Review {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Review",
-    itemReviewed: {
-      "@type": "TattooParlor",
-      name: BUSINESS_CONFIG.businessName,
-    },
-    author: {
-      "@type": "Person",
-      name: review.author,
-    },
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: review.rating,
-      bestRating: 5,
-    },
-    reviewBody: review.text,
   }
 }
 

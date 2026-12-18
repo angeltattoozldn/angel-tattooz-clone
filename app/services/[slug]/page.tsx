@@ -49,7 +49,7 @@ export const servicesData: Record<
       { title: "Review & Revisions", description: "We refine the design together until it's perfect" },
       { title: "Final Approval", description: "You approve the final design before your appointment" },
     ],
-    pricing: "From £150",
+    pricing: "£60–£80 min · £80–£130/hr · £450–£750/day",
     duration: "3-6 hours",
     faqs: [
       {
@@ -96,7 +96,7 @@ export const servicesData: Record<
       { title: "Tattooing", description: "Gradual building of layers for depth and realism" },
       { title: "Final Details", description: "Finishing touches for maximum impact" },
     ],
-    pricing: "From £100/hour",
+    pricing: "£60–£80 min · £80–£130/hr · £450–£750/day",
     duration: "2-8 hours",
     faqs: [
       {
@@ -138,7 +138,7 @@ export const servicesData: Record<
       { title: "Color Application", description: "Layering colors for depth and vibrancy" },
       { title: "Blending & Details", description: "Final touches for a polished result" },
     ],
-    pricing: "From £120/hour",
+    pricing: "£60–£80 min · £80–£130/hr · £450–£750/day",
     duration: "3-10 hours",
     faqs: [
       {
@@ -181,7 +181,7 @@ export const servicesData: Record<
       { title: "Color Planning", description: "Selecting colors that will provide optimal coverage" },
       { title: "Application", description: "Expert execution of your new tattoo" },
     ],
-    pricing: "From £150/hour",
+    pricing: "£80–£130/hr · £450–£750/day (quoted by style & detail)",
     duration: "4-12 hours",
     faqs: [
       {
@@ -225,7 +225,7 @@ export const servicesData: Record<
       { title: "Color Planning", description: "Selecting colors that will provide optimal coverage" },
       { title: "Application", description: "Expert execution of your new tattoo" },
     ],
-    pricing: "From £150/hour",
+    pricing: "£80–£130/hr · £450–£750/day (quoted by style & detail)",
     duration: "4-12 hours",
     faqs: [
       {
