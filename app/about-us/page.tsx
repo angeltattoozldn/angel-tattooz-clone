@@ -6,7 +6,7 @@ import { Clock, PoundSterling, Car } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ReviewsSection, ReviewsSectionFallback } from "@/components/reviews-section"
-import { BUSINESS_CONFIG } from "@/config/business.config"
+import { BUSINESS_CONFIG, getFullAddress } from "@/config/business.config"
 
 // Reusing helper components from the main page if they are exported or redefining them here
 // Ideally, move these to separate component files in /components for cleaner reuse.
@@ -184,7 +184,7 @@ export default function AboutPage() {
                   ))}
                 </ul>
                 <p className="text-xs text-zinc-400 mt-3 leading-relaxed">
-                  Studio A, 15 Station Parade, Cockfosters, EN4 0DL — steps from Cockfosters Underground Station.
+                  {getFullAddress()} — steps from Cockfosters Underground Station.
                 </p>
               </div>
 

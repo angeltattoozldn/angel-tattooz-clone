@@ -96,7 +96,7 @@ export default function ContactPage() {
                   <address className="not-italic max-w-85 cursor-pointer text-center">
                     <div className="text-slate-300 text-sm leading-relaxed">
                       <p className="font-semibold text-white">Angel Tattooz</p>
-                      <p>Studio A, 15 Station Parade, Cockfosters, EN4 0DL</p>
+                      <p>{getFullAddress()}</p>
                       <p className="text-amber-400/90 text-xs mt-1">
                         Minutes’ walk from Cockfosters Underground Station, right next door to Costa Coffee.
                       </p>
@@ -153,7 +153,7 @@ export default function ContactPage() {
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Angel+Tattooz,Studio+A,15+Station+Parade,Cockfosters,Barnet,London+EN4+0DL&ll=51.6511,-0.1495&z=19&output=embed"
+              src="https://www.google.com/maps?q=Angel+Tattooz,Studio+A,15+Station+Parade,Cockfosters+Road,Cockfosters,Barnet+EN4+0DL&ll=51.6485542,-0.1475142&z=19&output=embed"
               title="Angel Tattooz Location"
             ></iframe>
           </div>

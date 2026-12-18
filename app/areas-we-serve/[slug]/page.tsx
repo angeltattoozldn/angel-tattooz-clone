@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: `Visiting Angel Tattooz from ${area.name} (${area.postcode}) | Private Studio Sanctuary`,
-    description: `Transit and route directions to Angel Tattooz from ${area.name} (${area.borough}). Just ${area.drivingTime} away at 15 Station Parade, Cockfosters EN4 0DL. Studio-led custom cover-ups, fine-line, and realism.`,
+    description: `Transit and route directions to Angel Tattooz from ${area.name} (${area.borough}). Just ${area.drivingTime} away at Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL. Studio-led custom cover-ups, fine-line, and realism.`,
     alternates: {
       canonical: `https://www.angeltattooz.co.uk/areas-we-serve/${slug}/`,
     },
@@ -105,7 +105,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           Visiting Angel Tattooz from {area.name}
         </h1>
         <p className="mt-4 text-slate-300 text-base leading-relaxed">
-          Angel Tattooz delivers private, consultation-led custom tattooing within our sanctuary at <strong>15 Station Parade, Cockfosters, London EN4 0DL</strong>. Clients visiting from {area.name} can reach our doors in under {area.drivingTime}.
+          Angel Tattooz delivers private, consultation-led custom tattooing within our sanctuary at <strong>Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL</strong>. Clients visiting from {area.name} can reach our doors in under {area.drivingTime}.
         </p>
       </header>
 

@@ -242,7 +242,7 @@ export async function submitBooking(formData: FormData | BookingSubmissionData):
 
               <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; color: #888; font-size: 12px;">
                 <p>Reply directly to this email to contact <strong>${esc(name)}</strong> at <strong>${esc(email)}</strong>.</p>
-                <p>Studio A, 15 Station Parade, Cockfosters, London EN4 0DL</p>
+                <p>Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL</p>
               </div>
             </div>
           </div>
@@ -310,7 +310,7 @@ export async function submitBooking(formData: FormData | BookingSubmissionData):
                   <p><a href="https://wa.me/${whatsappNumber}" style="color: #25D366; font-weight: bold; text-decoration: none;">Message us on WhatsApp →</a></p>
 
                   <div style="margin-top: 30px; padding-top: 16px; border-top: 1px solid #eee; font-size: 12px; color: #888;">
-                    <p style="margin: 0;">Angel Tattooz • Studio A, 15 Station Parade, Cockfosters, London EN4 0DL</p>
+                    <p style="margin: 0;">Angel Tattooz • Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL</p>
                   </div>
                 </div>
               </div>

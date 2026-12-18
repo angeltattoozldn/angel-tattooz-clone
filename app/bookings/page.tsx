@@ -16,7 +16,7 @@ import { useState, useTransition } from "react"
 import { readTrafficContext } from "@/lib/traffic-source-client"
 import { submitBooking, type BookingResult } from "@/app/actions/booking"
 import { trackEvent } from "@/lib/analytics"
-import { BUSINESS_CONFIG } from "@/config/business.config"
+import { BUSINESS_CONFIG, getFullAddress } from "@/config/business.config"
 
 interface SelectedFileItem {
   file: File
@@ -296,7 +296,7 @@ export default function BookPage() {
                     ))}
                   </ul>
                   <p className="text-xs text-zinc-400">
-                    Open {BUSINESS_CONFIG.hours.display} at Studio A, 15 Station Parade, Cockfosters, EN4 0DL.
+                    Open {BUSINESS_CONFIG.hours.display} at {getFullAddress()}.
                   </p>
                 </CardContent>
               </Card>
@@ -683,7 +683,7 @@ export default function BookPage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="h-3.5 w-3.5 text-[#D4C59D] mt-0.5 shrink-0" />
-                          <span>Our studio is located at Studio A, 15 Station Parade, Cockfosters EN4 0DL.</span>
+                          <span>Our studio is located at {getFullAddress()}.</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="h-3.5 w-3.5 text-[#D4C59D] mt-0.5 shrink-0" />

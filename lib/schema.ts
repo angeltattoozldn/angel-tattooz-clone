@@ -197,7 +197,7 @@ export function generateTattooParlorSchema() {
     "logo": "https://www.angeltattooz.co.uk/angel-tattooz-logo-primary.svg",
     "@id": "https://www.angeltattooz.co.uk/#tattooparlor",
     "url": "https://www.angeltattooz.co.uk/",
-    "telephone": businessConfig.telephoneClean,
+    "telephone": businessConfig.telephoneInternational,
     "priceRange": "££-£££",
     "description": "Premier studio-led custom tattoo studio in London, providing medical-grade sterilization, private consultation sanctuaries, and specialized artistry.",
     "hasMap": `https://maps.google.com/?cid=${businessConfig.cid}`,
@@ -210,7 +210,8 @@ export function generateTattooParlorSchema() {
     "address": {
       "@type": "PostalAddress",
       "streetAddress": businessConfig.address.street,
-      "addressLocality": businessConfig.address.city,
+      "addressLocality": `${businessConfig.address.locality}, ${businessConfig.address.city}`,
+      "addressRegion": businessConfig.address.region,
       "postalCode": businessConfig.address.postcode,
       "addressCountry": businessConfig.address.country
     },

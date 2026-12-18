@@ -1,4 +1,4 @@
-import { BUSINESS_CONFIG } from "@/config/business.config"
+import { BUSINESS_CONFIG, getFullAddress } from "@/config/business.config"
 import { SERVICE_AREAS } from "@/config/service-areas.config"
 import { NextResponse } from "next/server"
 
@@ -26,18 +26,19 @@ export async function GET() {
 
     location: {
       address: {
-        streetAddress: "Studio A, 15 Station Parade",
-        addressLocality: "Cockfosters, Barnet, London",
-        postalCode: "EN4 0DL",
-        addressCountry: "GB",
-        fullAddress: "Studio A, 15 Station Parade, Cockfosters, Barnet, London, EN4 0DL",
+        streetAddress: BUSINESS_CONFIG.address.street,
+        addressLocality: `${BUSINESS_CONFIG.address.locality}, ${BUSINESS_CONFIG.address.city}`,
+        addressRegion: BUSINESS_CONFIG.address.region,
+        postalCode: BUSINESS_CONFIG.address.postcode,
+        addressCountry: BUSINESS_CONFIG.address.country,
+        fullAddress: getFullAddress(),
       },
       landmark: "Minutes' walk from Cockfosters Underground Station, right next door to Costa Coffee on Station Parade.",
       parking: BUSINESS_CONFIG.parking,
       contact: BUSINESS_CONFIG.contact,
       geo: {
-        latitude: 51.6511,
-        longitude: -0.1495,
+        latitude: BUSINESS_CONFIG.geo.latitude,
+        longitude: BUSINESS_CONFIG.geo.longitude,
       },
       plusCode: "JVX3+83 Barnet, United Kingdom",
       googleMapsUrl: "https://maps.app.goo.gl/aUofWWXSFmsiukHt5",

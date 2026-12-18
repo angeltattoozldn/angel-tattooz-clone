@@ -1,4 +1,4 @@
-import { BUSINESS_CONFIG, businessConfig } from "@/config/business.config"
+import { BUSINESS_CONFIG, businessConfig, getFullAddress } from "@/config/business.config"
 import { SERVICE_AREAS } from "@/config/service-areas.config"
 import { generateTattooParlorSchema } from "@/lib/schema"
 
@@ -174,7 +174,7 @@ export function buildBrandFeedJson() {
       url: `${CANONICAL_SITE_URL}/`,
       bookingUrl: businessConfig.bookingUrl,
       location: {
-        address: `${BUSINESS_CONFIG.primaryAddress.street}, ${BUSINESS_CONFIG.primaryAddress.area}, ${BUSINESS_CONFIG.primaryAddress.city} ${BUSINESS_CONFIG.primaryAddress.postcode}`,
+        address: getFullAddress(),
         street: BUSINESS_CONFIG.primaryAddress.street,
         area: BUSINESS_CONFIG.primaryAddress.area,
         city: BUSINESS_CONFIG.primaryAddress.city,
@@ -185,6 +185,7 @@ export function buildBrandFeedJson() {
       },
       contact: {
         phone: BUSINESS_CONFIG.contact.phoneDisplay,
+        phoneInternational: businessConfig.telephoneInternational,
         phone2: BUSINESS_CONFIG.contact.phone2Display,
         whatsapp: BUSINESS_CONFIG.contact.whatsapp,
         email: BUSINESS_CONFIG.contact.email,
@@ -350,7 +351,7 @@ export function buildOpenApiSpec() {
       title: "Angel Tattooz Brand Knowledge & AI Discovery API",
       version: "1.0.0",
       description:
-        "Public, read-only structured data, brand feed, FAQ, knowledge-base, and speakable specifications for Angel Tattooz (Studio A, 15 Station Parade, Cockfosters, EN4 0DL).",
+        "Public, read-only structured data, brand feed, FAQ, knowledge-base, and speakable specifications for Angel Tattooz (Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL).",
       contact: {
         name: businessConfig.name,
         url: `${CANONICAL_SITE_URL}/contact-us/`,

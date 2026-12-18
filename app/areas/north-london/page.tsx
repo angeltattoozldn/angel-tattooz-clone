@@ -38,7 +38,7 @@ const faqs = [
   {
     question: "Where is your North London tattoo studio?",
     answer:
-      "Angel Tattooz is at Studio A, 15 Station Parade, Cockfosters, Barnet, London, EN4 0DL, directly adjacent to Cockfosters Underground Station and Costa Coffee.",
+      "Angel Tattooz is at Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL, directly adjacent to Cockfosters Underground Station and Costa Coffee.",
   },
   {
     question: "Which North London areas do you serve?",
@@ -109,7 +109,7 @@ export default function NorthLondonPage() {
         <ProseSection
           heading="A studio on the Cockfosters end of the Piccadilly line"
           paragraphs={[
-            "Our studio is at Studio A, 15 Station Parade, directly next to Cockfosters Underground Station and Costa Coffee, so it is simple to reach by tube, bus or car from across North London.",
+            "Our studio is at Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL, directly next to Cockfosters Underground Station and Costa Coffee, so it is simple to reach by tube, bus or car from across North London.",
             "Everything starts with a conversation. Tell us what you have in mind and we will help you plan the design, size and placement, whether it is a first small tattoo or a larger custom piece.",
           ]}
         />
