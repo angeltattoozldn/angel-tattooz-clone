@@ -128,7 +128,7 @@ export async function GET() {
       deposit: BUSINESS_CONFIG.pricing.deposit,
       approach: "Transparent pricing depending on style and detail: minimum £60–£80, hourly £80–£130, daily £450–£750",
       consultations: "Consultations with detailed quotes provided",
-      deposits: "£50 deposit required to secure your appointment (deducted from final cost)",
+      deposits: "£50 deposit required to secure your appointment",
       touchUps: "Touch-up support within first year for work done at our studio",
       priceSpecifications: getStructuredPriceSpecifications(),
     },

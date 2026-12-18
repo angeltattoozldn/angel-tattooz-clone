@@ -27,7 +27,7 @@ export default function FAQPage() {
   const allFAQs = [
     {
       question: "How do I book an appointment?",
-      answer: "You can book an appointment through our online booking form on the website. If you have a design, you can book a 30-minute consultation. If you need help with a design, you can book a 1-hour appointment."
+      answer: "You can book an appointment through our online booking form on the website. Tell us about your design, size and placement and we will help you book."
     },
     {
       question: "What are the prices for tattoos?",
@@ -37,7 +37,7 @@ export default function FAQPage() {
           <li>Minimum charge: £60–£80</li>
           <li>Hourly rate: £80–£130</li>
           <li>Full-day rate: £450–£750 (depending on style and detail)</li>
-          <li>Deposit: £50 deposit required to secure your booking (deducted from your final tattoo price)</li>
+          <li>Deposit: £50 deposit required to secure your booking (ask us how it is applied when you book)</li>
         </ul>
       )
     },
@@ -58,7 +58,7 @@ export default function FAQPage() {
     },
     {
       question: "Can I get a quote for a custom tattoo?",
-      answer: "Yes, you can request a quotation for custom & complex tattoos. There is a £50 fee for the custom design, which goes towards the price of the tattoo when you get it done."
+      answer: "Yes, you can request a quotation for custom & complex tattoos. Tell us about your idea, size and placement and we will give you an estimate."
     },
     {
       question: "What should I bring to my appointment?",
@@ -74,7 +74,7 @@ export default function FAQPage() {
     },
     {
       question: "How long will my tattoo take?",
-      answer: "The duration of your tattoo session depends on the size and complexity of the design. Standard sessions are typically 1 hour, but this can vary."
+      answer: "The duration of your tattoo session depends on the size and complexity of the design. Larger or more detailed pieces may need more than one session."
     },
     {
       question: "Do you offer touch-ups?",
@@ -86,7 +86,7 @@ export default function FAQPage() {
     },
     {
       question: "How do I choose the right tattoo design?",
-      answer: "Our experienced tattoo artists can help you choose a design that fits your style and preferences. Schedule a 1-hour consultation for just £50 to discuss your ideas and start the design process."
+      answer: "Our artists can help you choose a design that fits your style and preferences. Get in touch to talk through your ideas and start the design process."
     },
     {
       question: "What should I expect during my tattoo session?",
@@ -105,7 +105,7 @@ export default function FAQPage() {
     },
     {
       question: "What if I want to cover up an old tattoo?",
-      answer: "Our skilled artists specialize in cover-up tattoos. Show us your existing tattoo, and we can discuss design options to create a new piece you'll love."
+      answer: "Often, but it depends on the size, darkness and placement of the existing tattoo. Show us your existing tattoo and we can talk through realistic options."
     },
     {
       question: "Do you accept walk-ins?",

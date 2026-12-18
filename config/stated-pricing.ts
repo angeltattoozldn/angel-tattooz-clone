@@ -10,7 +10,7 @@ export const STATED_PRICING = {
   daily: "Full-day rate: £450–£750 per day (depending on style and detail)",
   blackAndWhite: "Hourly rate: £80–£130 per hour; full-day sessions £450–£750 depending on style and detail (minimum £60–£80)",
   colour: "Hourly rate: £80–£130 per hour; full-day sessions £450–£750 depending on style and detail (minimum £60–£80)",
-  deposit: "A £50 deposit is required to secure your tattoo appointment (deducted from the final tattoo cost).",
+  deposit: "A £50 deposit is required to secure your tattoo appointment.",
   customDesign:
     "Custom and complex tattoos are quoted individually based on style, size and detail (minimum £60–£80, hourly £80–£130, daily £450–£750).",
   consultation: "Tell us about your design, size and placement to receive an estimate before booking.",
