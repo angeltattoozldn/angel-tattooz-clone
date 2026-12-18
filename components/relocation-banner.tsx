@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { BUSINESS_CONFIG } from "@/config/business.config"
+import { BUSINESS_CONFIG, getFullAddress } from "@/config/business.config"
 import { MapPin, Navigation, X } from "lucide-react"
 
 export function RelocationBanner() {
@@ -21,7 +21,7 @@ export function RelocationBanner() {
         <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2 leading-tight">
           <div className="flex items-center justify-center sm:justify-start gap-1.5 font-semibold text-xs sm:text-sm text-white">
             <MapPin className="h-3.5 w-3.5 text-[#D4C59D] shrink-0" />
-            <span>Studio A, 15 Station Parade, Cockfosters, EN4 0DL</span>
+            <span>{getFullAddress()}</span>
           </div>
           <span className="hidden sm:inline text-zinc-500">•</span>
           <span className="text-[11px] sm:text-xs text-zinc-300">

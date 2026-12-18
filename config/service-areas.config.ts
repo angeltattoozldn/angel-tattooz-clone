@@ -40,7 +40,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: "How do I get to Angel Tattooz from Barnet town centre?",
         answer:
-          "We're located at Studio A, 15 Station Parade, Cockfosters, Barnet, London, EN4 0DL — minutes' walk from Cockfosters Underground Station and immediately next door to Costa Coffee on Station Parade.",
+          "We're located at Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL — minutes' walk from Cockfosters Underground Station and immediately next door to Costa Coffee on Station Parade.",
       },
       {
         question: "Is there parking near your Barnet studio?",
@@ -84,7 +84,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
       {
         question: "Where exactly is Angel Tattooz in Cockfosters?",
         answer:
-          "We're at Studio A, 15 Station Parade, Cockfosters, Barnet, London, EN4 0DL — minutes' walk from Cockfosters Underground Station, right next door to Costa Coffee on Station Parade.",
+          "We're at Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL — minutes' walk from Cockfosters Underground Station, right next door to Costa Coffee on Station Parade.",
       },
       {
         question: "Can I park at your Cockfosters location?",

@@ -54,7 +54,7 @@ export default function WelwynGardenCityPage() {
 
           <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 my-8">
             <p className="font-semibold text-white">Angel Tattooz</p>
-            <p className="text-neutral-400">Studio A, 15 Station Parade, Cockfosters, EN4 0DL</p>
+            <p className="text-neutral-400">Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL</p>
             <p className="text-amber-400 text-sm mt-1">
               Minutes’ walk from Cockfosters Underground Station, right next door to Costa Coffee.
             </p>

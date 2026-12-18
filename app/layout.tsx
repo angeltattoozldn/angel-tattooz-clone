@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Angel Tattooz",
   },
   description:
-    "Studio-led custom tattoo sanctuary at 15 Station Parade, Cockfosters (EN4 0DL). Specializing in custom cover-ups, fine-line, and black & grey realism.",
+    "Studio-led custom tattoo sanctuary at Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL. Specializing in custom cover-ups, fine-line, and black & grey realism.",
   keywords: [
     "tattoo studio",
     "North London tattoo",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Angel Tattooz | Premier Custom Tattoo Studio North London & Cockfosters",
     description:
-      "Studio-led custom tattoo sanctuary at 15 Station Parade, Cockfosters (EN4 0DL). Specializing in custom cover-ups, fine-line, and black & grey realism.",
+      "Studio-led custom tattoo sanctuary at Studio A, 15 Station Parade, Cockfosters Road, Cockfosters, Barnet EN4 0DL. Specializing in custom cover-ups, fine-line, and black & grey realism.",
     url: BASE_URL,
     siteName: "Angel Tattooz",
     locale: "en_GB",

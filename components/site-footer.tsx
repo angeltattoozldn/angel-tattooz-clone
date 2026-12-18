@@ -45,7 +45,7 @@ export function SiteFooter() {
                 >
                   <div className="text-slate-300 text-sm leading-relaxed">
                     <p className="font-semibold text-white">Angel Tattooz</p>
-                    <p>Studio A, 15 Station Parade, Cockfosters, EN4 0DL</p>
+                    <p>{getFullAddress()}</p>
                     <p className="text-amber-400/90 text-xs mt-1">
                       Minutes’ walk from Cockfosters Underground Station, right next door to Costa Coffee.
                     </p>
